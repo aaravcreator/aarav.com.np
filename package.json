@@ -1,0 +1,16 @@
+{
+  "name": "aarav-com-np",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "dashboard": "node scripts/product-dashboard.mjs"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "devDependencies": {
+    "astro": "^7.5.1"
+  }
+}

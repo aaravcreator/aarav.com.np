@@ -1,0 +1,152 @@
+{
+  "isSample": true,
+  "_note": "Sample catalog only. Replace these examples with confirmed information and set isSample to false to enable Product structured data.",
+  "products": [
+    {
+      "sku": "SAMPLE-ESP32",
+      "slug": "esp32-development-board",
+      "name": "ESP32 Development Board",
+      "category": "IoT",
+      "price": 850,
+      "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=85",
+      "imageAlt": "Close-up of an electronics circuit board",
+      "description": "A versatile Wi-Fi and Bluetooth board for connected devices, sensor projects and quick prototypes.",
+      "specs": [
+        {
+          "key": "Clock Speed",
+          "value": "Up to 240 MHz"
+        },
+        {
+          "key": "Connectivity",
+          "value": "Wi-Fi + Bluetooth"
+        },
+        {
+          "key": "Power",
+          "value": "USB"
+        }
+      ],
+      "inStock": true
+    },
+    {
+      "sku": "SAMPLE-UNO",
+      "slug": "arduino-uno-compatible",
+      "name": "Arduino Uno Compatible",
+      "category": "Robotics",
+      "price": 1250,
+      "image": "https://images.unsplash.com/photo-1553406830-ef2513450d76?auto=format&fit=crop&w=900&q=85",
+      "imageAlt": "Microcontroller development board for prototyping",
+      "description": "A friendly starter board for learning electronics, building robots and controlling your first sensors.",
+      "specs": [
+        {
+          "key": "Microcontroller",
+          "value": "ATmega328P compatible"
+        },
+        {
+          "key": "Digital I/O",
+          "value": "14 pins"
+        },
+        {
+          "key": "Connection",
+          "value": "USB"
+        }
+      ],
+      "inStock": true
+    },
+    {
+      "sku": "SAMPLE-SENSOR",
+      "slug": "ultrasonic-distance-sensor",
+      "name": "Ultrasonic Distance Sensor",
+      "category": "Robotics",
+      "price": 220,
+      "image": "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=85",
+      "imageAlt": "Electronics prototyping and hardware components",
+      "description": "Add non-contact distance sensing to obstacle-avoiding robots and interactive builds.",
+      "specs": [
+        {
+          "key": "Operating Voltage",
+          "value": "5 V"
+        },
+        {
+          "key": "Range",
+          "value": "2–400 cm"
+        },
+        {
+          "key": "Interface",
+          "value": "Trigger / echo"
+        }
+      ],
+      "inStock": true
+    },
+    {
+      "sku": "SAMPLE-BREADBOARD",
+      "slug": "solderless-breadboard",
+      "name": "830-Point Solderless Breadboard",
+      "category": "Electronics",
+      "price": 300,
+      "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=85",
+      "imageAlt": "Electronics components arranged on a circuit board",
+      "description": "Reusable prototyping board for testing circuits without soldering.",
+      "specs": [
+        {
+          "key": "Tie Points",
+          "value": "830"
+        },
+        {
+          "key": "Power Rails",
+          "value": "Included"
+        },
+        {
+          "key": "Contacts",
+          "value": "Reusable"
+        }
+      ],
+      "inStock": true
+    },
+    {
+      "sku": "SAMPLE-RELAY",
+      "slug": "two-channel-relay-module",
+      "name": "2-Channel Relay Module",
+      "category": "Home Automation",
+      "price": 350,
+      "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=85",
+      "imageAlt": "Electronic components on a circuit board",
+      "description": "Switch two loads from a microcontroller for a simple smart-home or automation prototype.",
+      "specs": [
+        {
+          "key": "Channels",
+          "value": "2 independent"
+        },
+        {
+          "key": "Input Isolation",
+          "value": "Opto-isolated"
+        },
+        {
+          "key": "Control",
+          "value": "Logic-level"
+        }
+      ],
+      "inStock": false
+    },
+    {
+      "sku": "TTP32_TOUCH",
+      "slug": "ttp223-touch-sensor",
+      "name": "TTP223 Touch Sensor",
+      "category": "Electronics",
+      "price": 50,
+      "image": "/products/ttp223-touch-sensor.png",
+      "imageAlt": "TTP223 Touch Sensor Price in nepal",
+      "description": "Capactitive Touch Sensor for DIY Projects,\nUsed for DeskRobots, Smart Touch Switches, Projects that requires touch sensors",
+      "specs": [
+        {
+          "key": "Chip",
+          "value": "TTP223"
+        },
+        {
+          "key": "Working Voltage",
+          "value": "3.3V–5V"
+        }
+      ],
+      "inStock": true
+    }
+  ]
+}

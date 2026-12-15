@@ -1,0 +1,264 @@
+---
+import '../store.css';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+import catalog from '../../store-products.json';
+
+const products = catalog.products;
+const categories = [...new Set(products.map((product) => product.category))];
+const siteUrl = 'https://aarav.com.np';
+const description = 'Shop robotics, IoT, home automation and electronics components in Nepal. Browse the catalog and order directly through WhatsApp.';
+const storeSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'OnlineStore',
+  name: 'Aarav Components',
+  url: `${siteUrl}/store.html`,
+  description
+};
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content={description}>
+  <meta name="theme-color" content="#101311">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href={`${siteUrl}/store.html`}>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Robotics, IoT & Electronics Store — Aarav Components">
+  <meta property="og:description" content={description}>
+  <meta property="og:url" content={`${siteUrl}/store.html`}>
+  <meta property="og:site_name" content="Aarav Components">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Robotics, IoT & Electronics Store — Aarav Components">
+  <meta name="twitter:description" content={description}>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>Robotics, IoT & Electronics Store — Aarav Components</title>
+  <script type="application/ld+json" set:html={JSON.stringify(storeSchema)}></script>
+</head>
+<body>
+  <div class="announcement">
+    <span class="status-dot" aria-hidden="true"></span>
+    Built for makers in Nepal <span class="announcement-divider">/</span> Order directly on WhatsApp
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Aarav home">
+      <span class="brand-mark" aria-hidden="true">A<span>+</span></span>
+      <span class="brand-name">AARAV<span class="brand-sub">COMPONENTS</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#catalog">Shop</a>
+      <a href="#categories">Categories</a>
+      <a href="/">About</a>
+    </nav>
+    <a class="header-cta" href="https://wa.me/9779868250580" target="_blank" rel="noopener noreferrer">
+      <span class="whatsapp-icon" aria-hidden="true">↗</span> Chat with us
+    </a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> THE MAKER'S COMPONENT STORE</p>
+        <h1>Build what's<br><span>next.</span></h1>
+        <p class="hero-description">Robotics, smart-home gear and electronics essentials — picked for your next big idea.</p>
+        <a class="hero-link" href="#catalog">Explore the catalog <span aria-hidden="true">↓</span></a>
+        <div class="hero-meta">
+          <span><span class="mini-dot"></span> Maker-ready parts</span>
+          <span>Based in Kathmandu, Nepal</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-grid"></div>
+        <div class="art-glow"></div>
+        <div class="chip">
+          <div class="chip-top"><span>ESP</span><span>32</span></div>
+          <div class="chip-core"><span class="chip-symbol">⌘</span><span>DEV BOARD</span></div>
+          <div class="chip-pins"></div>
+        </div>
+        <span class="art-label art-label-top">01 / CONNECT</span>
+        <span class="art-label art-label-bottom">DESIGNED TO MAKE</span>
+        <span class="orbit orbit-one"></span><span class="orbit orbit-two"></span>
+      </div>
+    </section>
+
+    <section class="category-strip" id="categories" aria-label="Shop by category">
+      <div class="category-intro">
+        <span class="eyebrow">FIND YOUR NEXT PART</span>
+        <span>Small parts. Big ideas.</span>
+      </div>
+      <div class="category-items">
+        {categories.map((category) => (
+          <a href="#catalog" data-category-link={category}><span>↗</span> {category}</a>
+        ))}
+      </div>
+    </section>
+
+    <section class="catalog-section" id="catalog">
+      <div class="catalog-heading">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> THE COMPONENT SHELF</p>
+          <h2>Explore the <span>catalog.</span></h2>
+        </div>
+        <p class="catalog-note">Need a part you don't see?<br><a href="https://wa.me/9779868250580" target="_blank" rel="noopener noreferrer">Ask us on WhatsApp ↗</a></p>
+      </div>
+
+      {catalog.isSample && (
+        <div class="sample-notice" role="note">
+          <span aria-hidden="true">i</span>
+          <p><strong>Sample catalog:</strong> These example products, prices, photos and stock statuses are placeholders. Replace them in <code>store-products.json</code> before publishing the store.</p>
+        </div>
+      )}
+
+      <div class="catalog-controls">
+        <div class="filter-list" id="filter-list" aria-label="Filter products by category">
+          <button class="filter-button active" type="button" data-filter="All parts" aria-pressed="true">All parts</button>
+          {categories.map((category) => (
+            <button class="filter-button" type="button" data-filter={category} aria-pressed="false">{category}</button>
+          ))}
+        </div>
+        <label class="search-box">
+          <span class="sr-only">Search products</span>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path></svg>
+          <input id="product-search" type="search" placeholder="Search components..." autocomplete="off">
+          <kbd>/</kbd>
+        </label>
+      </div>
+
+      <p class="results-count" id="results-count" aria-live="polite">{products.length} {products.length === 1 ? 'part' : 'parts'} found</p>
+      <div class="product-grid" id="product-grid">
+        {products.map((product, index) => {
+          const searchText = [
+            product.name,
+            product.category,
+            product.description,
+            ...product.specs.flatMap((spec) => [spec.key, spec.value])
+          ].join(' ').toLowerCase();
+          const price = `NPR ${product.price.toLocaleString('en-NP')}`;
+          const message = `Hi! I'm interested in ordering ${product.name} (${product.sku}) for ${price}. Is it available?`;
+          const whatsappUrl = `https://wa.me/9779868250580?text=${encodeURIComponent(message)}`;
+          const detailUrl = `/products/${product.slug}.html`;
+
+          return (
+            <article
+              class="product-card"
+              id={product.sku}
+              data-category={product.category}
+              data-search={searchText}
+            >
+              <div class="product-image-wrap">
+                <a class="product-image-link" href={detailUrl} aria-label={`View ${product.name} details`}>
+                  <img class="product-image" src={product.image} alt={product.imageAlt || product.name} loading="lazy">
+                </a>
+                <span class="image-index">PART / {String(index + 1).padStart(2, '0')}</span>
+                <span class:list={['stock-badge', { unavailable: !product.inStock }]}>
+                  {product.inStock ? 'In stock' : 'Out of stock'}
+                </span>
+              </div>
+              <div class="product-details">
+                <div class="product-topline">
+                  <span class="product-category">{product.category}</span>
+                  <span class="product-sku">{product.sku}</span>
+                </div>
+                <h3 class="product-name"><a class="product-name-link" href={detailUrl}>{product.name}</a></h3>
+                <p class="product-description">{product.description}</p>
+                <ul class="spec-list">
+                  {product.specs.slice(0, 3).map((spec) => (
+                    <li><span class="spec-key">{spec.key}:</span> <span class="spec-value">{spec.value}</span></li>
+                  ))}
+                </ul>
+                <div class="product-footer">
+                  <span class="product-price">{price}</span>
+                  {product.inStock ? (
+                    <a class="order-button" href={whatsappUrl} target="_blank" rel="noopener noreferrer">Order on WhatsApp ↗</a>
+                  ) : (
+                    <span class="order-button disabled" aria-disabled="true">Currently unavailable</span>
+                  )}
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+      <p class="catalog-message" id="catalog-message" role="status"></p>
+    </section>
+
+    <section class="whatsapp-banner">
+      <div class="banner-mark" aria-hidden="true">↗</div>
+      <div>
+        <p class="eyebrow">NO CHECKOUT. NO FUSS.</p>
+        <h2>Found your part?<br><span>Let's make it happen.</span></h2>
+        <p>Tap order and we'll pick up the conversation on WhatsApp.</p>
+      </div>
+      <a class="banner-button" href="https://wa.me/9779868250580" target="_blank" rel="noopener noreferrer">Chat on WhatsApp <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+
+  <WhatsAppFloat />
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="/">
+      <span class="brand-mark" aria-hidden="true">A<span>+</span></span>
+      <span class="brand-name">AARAV<span class="brand-sub">COMPONENTS</span></span>
+    </a>
+    <span>Built for curious minds in Nepal.</span>
+    <a href="/">← Back to portfolio</a>
+  </footer>
+
+  <script>
+    const searchInput = document.getElementById('product-search');
+    const products = [...document.querySelectorAll('.product-card')];
+    const resultCount = document.getElementById('results-count');
+    const message = document.getElementById('catalog-message');
+    let activeCategory = 'All parts';
+
+    function updateProducts() {
+      const query = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      products.forEach((product) => {
+        const matchesCategory = activeCategory === 'All parts' || product.dataset.category === activeCategory;
+        const matchesSearch = product.dataset.search.includes(query);
+        const isVisible = matchesCategory && matchesSearch;
+        product.hidden = !isVisible;
+        if (isVisible) visibleCount += 1;
+      });
+
+      resultCount.textContent = `${visibleCount} ${visibleCount === 1 ? 'part' : 'parts'} found`;
+      message.textContent = visibleCount ? '' : 'No parts match your search. Try another term or category.';
+    }
+
+    document.querySelectorAll('[data-filter]').forEach((button) => {
+      button.addEventListener('click', () => {
+        activeCategory = button.dataset.filter;
+        document.querySelectorAll('[data-filter]').forEach((filter) => {
+          const isActive = filter === button;
+          filter.classList.toggle('active', isActive);
+          filter.setAttribute('aria-pressed', String(isActive));
+        });
+        updateProducts();
+      });
+    });
+
+    document.querySelectorAll('[data-category-link]').forEach((link) => {
+      link.addEventListener('click', () => {
+        activeCategory = link.dataset.categoryLink;
+        const matchingFilter = [...document.querySelectorAll('[data-filter]')]
+          .find((filter) => filter.dataset.filter === activeCategory);
+        if (matchingFilter) matchingFilter.click();
+      });
+    });
+
+    searchInput.addEventListener('input', updateProducts);
+    document.addEventListener('keydown', (event) => {
+      if (event.key === '/' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+        event.preventDefault();
+        searchInput.focus();
+      }
+    });
+  </script>
+</body>
+</html>
