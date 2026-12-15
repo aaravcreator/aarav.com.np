@@ -1,0 +1,29 @@
+{
+  "name": "TTP223 Touch Sensor Module",
+  "sku": "TTP223-EXAMPLE",
+  "category": "Sensors",
+  "price": 120,
+  "description": "A touch-sensitive input module for interactive electronics projects.",
+  "seoTitle": "TTP223 Touch Sensor Module | Aarav Components",
+  "seoDescription": "Shop the TTP223 touch sensor module in Nepal. Features TTP223 touch control and 3.3V–5V operation for interactive electronics projects.",
+  "seoKeywords": [
+    "TTP223 touch sensor",
+    "touch sensor module",
+    "electronics components Nepal"
+  ],
+  "images": [
+    "/products/default_electronics_placeholder.png"
+  ],
+  "imageAlt": "Close-up of an electronics circuit board",
+  "specs": [
+    {
+      "key": "Chip",
+      "value": "TTP223"
+    },
+    {
+      "key": "Working Voltage",
+      "value": "3.3V-5V"
+    }
+  ],
+  "inStock": true
+}

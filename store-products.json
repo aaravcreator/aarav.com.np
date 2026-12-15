@@ -1,132 +1,7 @@
 {
-  "isSample": true,
+  "isSample": false,
   "_note": "Sample catalog only. Replace these examples with confirmed information and set isSample to false to enable Product structured data.",
   "products": [
-    {
-      "sku": "SAMPLE-ESP32",
-      "slug": "esp32-development-board",
-      "name": "ESP32 Development Board",
-      "category": "IoT",
-      "price": 850,
-      "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=85",
-      "imageAlt": "Close-up of an electronics circuit board",
-      "description": "A versatile Wi-Fi and Bluetooth board for connected devices, sensor projects and quick prototypes.",
-      "specs": [
-        {
-          "key": "Clock Speed",
-          "value": "Up to 240 MHz"
-        },
-        {
-          "key": "Connectivity",
-          "value": "Wi-Fi + Bluetooth"
-        },
-        {
-          "key": "Power",
-          "value": "USB"
-        }
-      ],
-      "inStock": true
-    },
-    {
-      "sku": "SAMPLE-UNO",
-      "slug": "arduino-uno-compatible",
-      "name": "Arduino Uno Compatible",
-      "category": "Robotics",
-      "price": 1250,
-      "image": "https://images.unsplash.com/photo-1553406830-ef2513450d76?auto=format&fit=crop&w=900&q=85",
-      "imageAlt": "Microcontroller development board for prototyping",
-      "description": "A friendly starter board for learning electronics, building robots and controlling your first sensors.",
-      "specs": [
-        {
-          "key": "Microcontroller",
-          "value": "ATmega328P compatible"
-        },
-        {
-          "key": "Digital I/O",
-          "value": "14 pins"
-        },
-        {
-          "key": "Connection",
-          "value": "USB"
-        }
-      ],
-      "inStock": true
-    },
-    {
-      "sku": "SAMPLE-SENSOR",
-      "slug": "ultrasonic-distance-sensor",
-      "name": "Ultrasonic Distance Sensor",
-      "category": "Robotics",
-      "price": 220,
-      "image": "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=85",
-      "imageAlt": "Electronics prototyping and hardware components",
-      "description": "Add non-contact distance sensing to obstacle-avoiding robots and interactive builds.",
-      "specs": [
-        {
-          "key": "Operating Voltage",
-          "value": "5 V"
-        },
-        {
-          "key": "Range",
-          "value": "2–400 cm"
-        },
-        {
-          "key": "Interface",
-          "value": "Trigger / echo"
-        }
-      ],
-      "inStock": true
-    },
-    {
-      "sku": "SAMPLE-BREADBOARD",
-      "slug": "solderless-breadboard",
-      "name": "830-Point Solderless Breadboard",
-      "category": "Electronics",
-      "price": 300,
-      "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=85",
-      "imageAlt": "Electronics components arranged on a circuit board",
-      "description": "Reusable prototyping board for testing circuits without soldering.",
-      "specs": [
-        {
-          "key": "Tie Points",
-          "value": "830"
-        },
-        {
-          "key": "Power Rails",
-          "value": "Included"
-        },
-        {
-          "key": "Contacts",
-          "value": "Reusable"
-        }
-      ],
-      "inStock": true
-    },
-    {
-      "sku": "SAMPLE-RELAY",
-      "slug": "two-channel-relay-module",
-      "name": "2-Channel Relay Module",
-      "category": "Home Automation",
-      "price": 350,
-      "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=85",
-      "imageAlt": "Electronic components on a circuit board",
-      "description": "Switch two loads from a microcontroller for a simple smart-home or automation prototype.",
-      "specs": [
-        {
-          "key": "Channels",
-          "value": "2 independent"
-        },
-        {
-          "key": "Input Isolation",
-          "value": "Opto-isolated"
-        },
-        {
-          "key": "Control",
-          "value": "Logic-level"
-        }
-      ],
-      "inStock": false
-    },
     {
       "sku": "TTP32_TOUCH",
       "slug": "ttp223-touch-sensor",
@@ -134,6 +9,9 @@
       "category": "Electronics",
       "price": 50,
       "image": "/products/ttp223-touch-sensor.png",
+      "images": [
+        "/products/ttp223-touch-sensor.png"
+      ],
       "imageAlt": "TTP223 Touch Sensor Price in nepal",
       "description": "Capactitive Touch Sensor for DIY Projects,\nUsed for DeskRobots, Smart Touch Switches, Projects that requires touch sensors",
       "specs": [
@@ -144,6 +22,359 @@
         {
           "key": "Working Voltage",
           "value": "3.3V–5V"
+        }
+      ],
+      "inStock": true
+    },
+    {
+      "sku": "ESP32-S3-N16R8-UNSOLDERED",
+      "slug": "esp32-s3-n16r8-development-board-unsoldered",
+      "name": "ESP32-S3 N16R8 Development Board (Unsoldered)",
+      "category": "Development Boards",
+      "price": 1799,
+      "image": "/products/esp32-s3-n16r8-development-board-unsoldered.webp",
+      "images": [
+        "/products/esp32-s3-n16r8-development-board-unsoldered.webp"
+      ],
+      "imageAlt": "ESP32-S3 N16R8 development board without soldered header pins",
+      "description": "The ESP32-S3 N16R8 is a powerful Wi-Fi and Bluetooth-enabled development board designed for IoT, AI, robotics, and embedded electronics projects. Powered by the ESP32-S3 dual-core Xtensa LX7 processor, it features 16MB Flash and 8MB PSRAM for memory-intensive applications. Supports USB programming, wireless connectivity, and a wide range of GPIO interfaces. This unsoldered version comes without header pins soldered, making it suitable for custom PCB integration and flexible prototyping. Ideal for students, engineers, makers, and IoT developers in Nepal.",
+      "seoTitle": "ESP32 S3 N16R8 Development Board Unsoldered | Buy in Aarav Components Nepal",
+      "seoDescription": "Buy ESP32-S3 N16R8 development board in Nepal. 16MB Flash, 8MB PSRAM, Wi-Fi, Bluetooth and dual-core processing. Ideal for IoT, AI and robotics projects.",
+      "seoKeywords": [],
+      "specs": [
+        {
+          "key": "Microcontroller",
+          "value": "ESP32-S3"
+        },
+        {
+          "key": "Processor",
+          "value": "Dual-Core Xtensa LX7"
+        },
+        {
+          "key": "Flash Memory",
+          "value": "16MB"
+        },
+        {
+          "key": "PSRAM",
+          "value": "8MB"
+        },
+        {
+          "key": "Wireless Connectivity",
+          "value": "2.4GHz Wi-Fi and Bluetooth LE"
+        },
+        {
+          "key": "USB Interface",
+          "value": "USB"
+        },
+        {
+          "key": "Header Pins",
+          "value": "Unsoldered"
+        },
+        {
+          "key": "Application",
+          "value": "IoT, AI, Robotics, Embedded Systems"
+        }
+      ],
+      "inStock": true
+    },
+    {
+      "sku": "ESP32-C3-SUPERMINI",
+      "slug": "esp32-c3-super-mini-development-board",
+      "name": "ESP32-C3 Super Mini Development Board",
+      "category": "Development Boards",
+      "price": 699,
+      "image": "/products/esp32-c3-super-mini-development-board.webp",
+      "images": [
+        "/products/esp32-c3-super-mini-development-board.webp"
+      ],
+      "imageAlt": "ESP32-C3 Super Mini compact Wi-Fi and Bluetooth development board",
+      "description": "The ESP32-C3 Super Mini is a compact and affordable Wi-Fi and Bluetooth Low Energy (BLE) development board, ideal for IoT, smart home automation, robotics, and embedded electronics projects. Powered by a 32-bit RISC-V single-core processor, it offers wireless connectivity and GPIO interfaces in a small form factor. Compatible with Arduino IDE, ESP-IDF, and MicroPython, making it suitable for students, hobbyists, engineers, and IoT developers. Buy the ESP32-C3 Super Mini in Nepal for your next electronics or automation project.",
+      "seoTitle": "ESP32-C3 Super Mini Price in Nepal | Wi-Fi BLE Board",
+      "seoDescription": "Buy ESP32-C3 Super Mini development board in Nepal at an affordable price. Compact RISC-V microcontroller with 2.4GHz Wi-Fi, Bluetooth 5 LE and GPIO support for IoT, robotics and home automation.",
+      "seoKeywords": [
+        "esp32c3 supermini, esp32c3supermini, desktop bot, esp32 in nepal"
+      ],
+      "specs": [
+        {
+          "key": "Microcontroller",
+          "value": "ESP32-C3"
+        },
+        {
+          "key": "Processor",
+          "value": "32-bit RISC-V Single-Core"
+        },
+        {
+          "key": "Wi-Fi",
+          "value": "2.4GHz 802.11 b/g/n"
+        },
+        {
+          "key": "Bluetooth",
+          "value": "Bluetooth 5 LE"
+        },
+        {
+          "key": "Operating Voltage",
+          "value": "3.3V"
+        },
+        {
+          "key": "USB Interface",
+          "value": "USB Type-C (board variant dependent)"
+        },
+        {
+          "key": "Programming Support",
+          "value": "Arduino IDE, ESP-IDF, MicroPython"
+        },
+        {
+          "key": "Applications",
+          "value": "IoT, Smart Home, Robotics, Wireless Projects"
+        },
+        {
+          "key": "Form Factor",
+          "value": "Compact Super Mini"
+        }
+      ],
+      "inStock": true
+    },
+    {
+      "sku": "MAX98357A-I2S-AMPLIFIER",
+      "slug": "max98357a-i2s-audio-amplifier-module",
+      "name": "MAX98357A I2S Audio Amplifier Module",
+      "category": "Audio Modules",
+      "price": 399,
+      "image": "/products/max98357a-i2s-audio-amplifier-module.webp",
+      "images": [
+        "/products/max98357a-i2s-audio-amplifier-module.webp"
+      ],
+      "imageAlt": "MAX98357A I2S digital audio amplifier module",
+      "description": "The MAX98357A I2S Audio Amplifier Module is a compact digital audio amplifier designed for high-quality audio output in embedded electronics and IoT projects. It combines a digital-to-analog converter (DAC) and Class-D audio amplifier, allowing microcontrollers such as ESP32, ESP32-S3 and Raspberry Pi to drive speakers directly through an I2S digital audio interface. Supports mono audio output and is ideal for voice assistants, smart speakers, AI-powered devices, robotics, and audio playback projects. A great choice for students, makers, and embedded system developers in Nepal.",
+      "seoTitle": "MAX98357A I2S Audio Amplifier Price in Nepal | Buy Online",
+      "seoDescription": "Buy MAX98357A I2S audio amplifier module in Nepal. Digital Class-D amplifier with I2S interface for ESP32, Raspberry Pi, smart speakers, voice assistants and IoT audio projects.",
+      "seoKeywords": [
+        "max98357A, Xiaozhi bot, i2s audio amplifier in nepal"
+      ],
+      "specs": [
+        {
+          "key": "Amplifier IC",
+          "value": "MAX98357A"
+        },
+        {
+          "key": "Amplifier Type",
+          "value": "Class-D"
+        },
+        {
+          "key": "Audio Interface",
+          "value": "I2S Digital Audio"
+        },
+        {
+          "key": "Output",
+          "value": "Mono Audio"
+        },
+        {
+          "key": "DAC",
+          "value": "Integrated Digital-to-Analog Converter"
+        },
+        {
+          "key": "Speaker Output",
+          "value": "Up to 3.2W (4Ω speaker, suitable supply voltage and thermal conditions)"
+        },
+        {
+          "key": "Speaker Compatibility",
+          "value": "4Ω and 8Ω speakers"
+        },
+        {
+          "key": "Control Interface",
+          "value": "BCLK, LRC and DIN"
+        },
+        {
+          "key": "Applications",
+          "value": "ESP32 Audio, AI Voice Assistants, Smart Speakers, Robotics and IoT"
+        }
+      ],
+      "inStock": true
+    },
+    {
+      "sku": "TP4056-TYPE-C",
+      "slug": "tp4056-type-c-lithium-battery-charging-module",
+      "name": "TP4056 Type-C Lithium Battery Charging Module",
+      "category": "Battery & Power Modules",
+      "price": 99,
+      "image": "/products/tp4056-type-c-lithium-battery-charging-module.jpg",
+      "images": [
+        "/products/tp4056-type-c-lithium-battery-charging-module.jpg"
+      ],
+      "imageAlt": "TP4056 USB Type-C lithium-ion battery charging module",
+      "description": "The TP4056 Type-C Lithium Battery Charging Module is a compact charging board designed for single-cell 3.7V lithium-ion and lithium-polymer batteries. It features a USB Type-C charging interface and uses the TP4056 charging controller for efficient CC/CV battery charging. Ideal for DIY electronics, rechargeable battery projects, power banks, IoT devices, robotics, and portable electronic applications. A useful battery charging solution for students, makers, and electronics enthusiasts in Nepal.",
+      "seoTitle": "TP4056 Type-C Charging Module Price in Nepal | Buy Online",
+      "seoDescription": "Buy TP4056 Type-C Lithium Battery Charging Module in Nepal. Compact 3.7V Li-ion and LiPo battery charger for DIY electronics, robotics, IoT and rechargeable battery projects.",
+      "seoKeywords": [
+        "TP4056 Type C Nepal",
+        "TP4056 charging module price in Nepal",
+        "Lithium battery charging module Nepal",
+        "USB Type C battery charger",
+        "3.7V Li-ion battery charger module",
+        "TP4056 module",
+        "electronics components Nepal"
+      ],
+      "specs": [
+        {
+          "key": "Charging Controller",
+          "value": "TP4056"
+        },
+        {
+          "key": "Charging Interface",
+          "value": "USB Type-C"
+        },
+        {
+          "key": "Battery Type",
+          "value": "Single-cell Li-ion / LiPo"
+        },
+        {
+          "key": "Nominal Battery Voltage",
+          "value": "3.7V"
+        },
+        {
+          "key": "Full Charge Voltage",
+          "value": "4.2V"
+        },
+        {
+          "key": "Charging Method",
+          "value": "CC/CV (Constant Current / Constant Voltage)"
+        },
+        {
+          "key": "Charging Current",
+          "value": "Up to 1A (board configuration dependent)"
+        },
+        {
+          "key": "Protection",
+          "value": "Depends on module variant"
+        },
+        {
+          "key": "Applications",
+          "value": "DIY Projects, Power Banks, IoT, Robotics and Portable Electronics"
+        }
+      ],
+      "inStock": true
+    },
+    {
+      "sku": "ESP32-DEV-MODULE",
+      "slug": "esp32-dev-module-wi-fi-bluetooth-development-board",
+      "name": "ESP32 Dev Module Wi-Fi Bluetooth Development Board",
+      "category": "Development Boards",
+      "price": 950,
+      "image": "/products/esp32-dev-module-wi-fi-bluetooth-development-board.png",
+      "images": [
+        "/products/esp32-dev-module-wi-fi-bluetooth-development-board.png"
+      ],
+      "imageAlt": "ESP32 Dev Module Wi-Fi and Bluetooth development board",
+      "description": "The ESP32 Dev Module is a powerful and versatile development board featuring integrated Wi-Fi and Bluetooth connectivity. Powered by the ESP32 dual-core microcontroller, it is ideal for IoT applications, smart home automation, robotics, wireless communication, and embedded electronics projects. It provides multiple GPIO pins with support for PWM, ADC, DAC, UART, SPI, and I2C interfaces. Compatible with Arduino IDE, ESP-IDF, and MicroPython, making it an excellent choice for students, hobbyists, engineers, and IoT developers in Nepal.",
+      "seoTitle": "ESP32 Dev Module Type C Price in Nepal Rs. 950 | WiFi Bluetooth Board",
+      "seoDescription": "Buy ESP32 Dev Module Type C in Nepal for Rs. 950. Wi-Fi and Bluetooth development board for IoT, robotics, smart home automation and Arduino projects. Available in Nepal.",
+      "seoKeywords": [
+        "ESP32 Dev Module Nepal",
+        "ESP32 price in Nepal",
+        "ESP32 development board Nepal",
+        "ESP32 WiFi Bluetooth board",
+        "ESP32 Arduino board Nepal",
+        "IoT development board Nepal",
+        "ESP32 robotics projects",
+        "electronics components Nepal"
+      ],
+      "specs": [
+        {
+          "key": "Microcontroller",
+          "value": "ESP32"
+        },
+        {
+          "key": "Processor",
+          "value": "Dual-Core Xtensa LX6"
+        },
+        {
+          "key": "Wi-Fi",
+          "value": "2.4GHz 802.11 b/g/n"
+        },
+        {
+          "key": "Bluetooth",
+          "value": "Bluetooth 4.2 BR/EDR and BLE"
+        },
+        {
+          "key": "Operating Voltage",
+          "value": "3.3V"
+        },
+        {
+          "key": "GPIO",
+          "value": "Multiple Programmable GPIO Pins"
+        },
+        {
+          "key": "Communication Interfaces",
+          "value": "UART, SPI, I2C, PWM, ADC and DAC"
+        },
+        {
+          "key": "Programming Support",
+          "value": "Arduino IDE, ESP-IDF, MicroPython"
+        },
+        {
+          "key": "USB Interface",
+          "value": "USB-to-Serial (Type C)"
+        },
+        {
+          "key": "Applications",
+          "value": "IoT, Home Automation, Robotics, Wireless Projects and Embedded Systems"
+        }
+      ],
+      "inStock": true
+    },
+    {
+      "sku": "2030-CAVITY-SPEAKER-2W-8OHM",
+      "slug": "2030-cavity-speaker-2w-8-ohm",
+      "name": "2030 Cavity Speaker 2W 8 Ohm",
+      "category": "Audio Components",
+      "price": 299,
+      "image": "/products/2030-cavity-speaker-2w-8-ohm.jpg",
+      "images": [
+        "/products/2030-cavity-speaker-2w-8-ohm.jpg"
+      ],
+      "imageAlt": "2030 compact cavity speaker 2W 8 Ohm for electronics and audio projects",
+      "description": "The 2030 Cavity Speaker is a compact 2W audio speaker with an 8 Ohm impedance, designed for clear sound output in embedded electronics and DIY audio projects. Its cavity enclosure helps provide improved acoustic performance in a compact form factor. Ideal for ESP32 audio projects, voice assistants, smart speakers, robotics, portable devices, and IoT applications. Compatible with suitable audio amplifier modules such as MAX98357A. A great choice for students, makers, and electronics enthusiasts in Nepal.",
+      "seoTitle": "2030 Cavity Speaker 2W 8 Ohm Price in Nepal | Buy Online",
+      "seoDescription": "Buy 2030 Cavity Speaker 2W 8 Ohm in Nepal. Compact speaker for ESP32, MAX98357A I2S audio amplifier, voice assistants, robotics, smart speakers and DIY electronics projects.",
+      "seoKeywords": [
+        "2030 cavity speaker Nepal",
+        "2W 8 Ohm speaker price in Nepal",
+        "2030 speaker Nepal",
+        "mini cavity speaker Nepal",
+        "ESP32 speaker",
+        "MAX98357A speaker",
+        "IoT audio speaker",
+        "robotics speaker Nepal",
+        "electronics components Nepal"
+      ],
+      "specs": [
+        {
+          "key": "Speaker Model",
+          "value": "2030"
+        },
+        {
+          "key": "Speaker Type",
+          "value": "Cavity Speaker"
+        },
+        {
+          "key": "Rated Power",
+          "value": "2W"
+        },
+        {
+          "key": "Impedance",
+          "value": "8 Ohm"
+        },
+        {
+          "key": "Enclosure",
+          "value": "Integrated Cavity"
+        },
+        {
+          "key": "Audio Compatibility",
+          "value": "Suitable Audio Amplifier Modules"
+        },
+        {
+          "key": "Applications",
+          "value": "ESP32 Audio Projects, Voice Assistants, Robotics, Smart Speakers and IoT Devices"
         }
       ],
       "inStock": true

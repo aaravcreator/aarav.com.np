@@ -13,8 +13,21 @@ export function getStaticPaths() {
 }
 
 const { product } = Astro.props;
+const productImages = Array.isArray(product.images) && product.images.length
+  ? product.images
+  : [product.image];
+const productImageAlt = product.imageAlt || product.name;
 const canonicalUrl = `${siteUrl}/products/${product.slug}.html`;
 const description = product.description;
+const seoTitle = typeof product.seoTitle === 'string' && product.seoTitle.trim()
+  ? product.seoTitle.trim()
+  : `${product.name} — Aarav Components`;
+const seoDescription = typeof product.seoDescription === 'string' && product.seoDescription.trim()
+  ? product.seoDescription.trim()
+  : description;
+const seoKeywords = Array.isArray(product.seoKeywords)
+  ? product.seoKeywords.filter((keyword) => typeof keyword === 'string' && keyword.trim())
+  : [];
 const price = `NPR ${product.price.toLocaleString('en-NP')}`;
 const orderMessage = `Hi! I'm interested in ordering ${product.name} (${product.sku}) for ${price}. Is it available?`;
 const whatsappUrl = `https://wa.me/9779868250580?text=${encodeURIComponent(orderMessage)}`;
@@ -26,8 +39,9 @@ const productSchema = !catalog.isSample
       '@context': 'https://schema.org',
       '@type': 'Product',
       name: product.name,
-      image: product.image,
+      image: productImages,
       description,
+      keywords: seoKeywords,
       sku: product.sku,
       offers: {
         '@type': 'Offer',
@@ -46,24 +60,25 @@ const productSchema = !catalog.isSample
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content={description}>
+  <meta name="description" content={seoDescription}>
   <meta name="theme-color" content="#101311">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href={canonicalUrl}>
   <meta property="og:type" content="product">
-  <meta property="og:title" content={`${product.name} — Aarav Components`}>
-  <meta property="og:description" content={description}>
+  {seoKeywords.length > 0 && <meta name="keywords" content={seoKeywords.join(', ')}>}
+  <meta property="og:title" content={seoTitle}>
+  <meta property="og:description" content={seoDescription}>
   <meta property="og:url" content={canonicalUrl}>
   <meta property="og:image" content={product.image}>
   <meta property="og:site_name" content="Aarav Components">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content={`${product.name} — Aarav Components`}>
-  <meta name="twitter:description" content={description}>
+  <meta name="twitter:title" content={seoTitle}>
+  <meta name="twitter:description" content={seoDescription}>
   <meta name="twitter:image" content={product.image}>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <title>{product.name} — Aarav Components</title>
+  <title>{seoTitle}</title>
   {productSchema && <script type="application/ld+json" set:html={JSON.stringify(productSchema)}></script>}
 </head>
 <body>
@@ -102,11 +117,29 @@ const productSchema = !catalog.isSample
     )}
 
     <section class="product-detail">
-      <div class="detail-image-wrap">
-        <img class="detail-image" src={product.image} alt={product.imageAlt || product.name}>
-        <span class:list={['stock-badge', { unavailable: !product.inStock }]}>
-          {product.inStock ? 'In stock' : 'Out of stock'}
-        </span>
+      <div class="detail-gallery">
+        <div class="detail-image-wrap">
+          <img class="detail-image" id="primary-product-image" src={productImages[0]} alt={productImageAlt}>
+          <span class:list={['stock-badge', { unavailable: !product.inStock }]}>
+            {product.inStock ? 'In stock' : 'Out of stock'}
+          </span>
+        </div>
+        {productImages.length > 1 && (
+          <div class="detail-thumbnails" role="group" aria-label="Product images">
+            {productImages.map((image, index) => (
+              <button
+                class:list={['detail-thumbnail', { active: index === 0 }]}
+                type="button"
+                data-image-src={image}
+                data-image-alt={productImageAlt}
+                aria-label={`Show product image ${index + 1}`}
+                aria-pressed={index === 0}
+              >
+                <img src={image} alt="" loading="lazy">
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
       <div class="detail-copy">
@@ -170,30 +203,47 @@ const productSchema = !catalog.isSample
           <a class="catalog-note related-back-link" href="/store.html">View all products ↗</a>
         </div>
         <div class="product-grid">
-          {relatedProducts.map((item) => (
-            <article class="product-card">
-              <a class="product-image-link" href={`/products/${item.slug}.html`} aria-label={`View ${item.name} details`}>
+          {relatedProducts.map((item, index) => {
+            const detailUrl = `/products/${item.slug}.html`;
+            const itemPrice = `NPR ${item.price.toLocaleString('en-NP')}`;
+            const itemOrderMessage = `Hi! I'm interested in ordering ${item.name} (${item.sku}) for ${itemPrice}. Is it available?`;
+            const itemWhatsappUrl = `https://wa.me/9779868250580?text=${encodeURIComponent(itemOrderMessage)}`;
+
+            return (
+              <article class="product-card">
                 <div class="product-image-wrap">
-                  <img class="product-image" src={item.image} alt={item.imageAlt || item.name} loading="lazy">
+                  <a class="product-image-link" href={detailUrl} aria-label={`View ${item.name} details`}>
+                    <img class="product-image" src={item.image} alt={item.imageAlt || item.name} loading="lazy">
+                  </a>
+                  <span class="image-index">RELATED / {String(index + 1).padStart(2, '0')}</span>
                   <span class:list={['stock-badge', { unavailable: !item.inStock }]}>
                     {item.inStock ? 'In stock' : 'Out of stock'}
                   </span>
                 </div>
-              </a>
-              <div class="product-details">
-                <div class="product-topline">
-                  <span class="product-category">{item.category}</span>
-                  <span class="product-sku">{item.sku}</span>
+                <div class="product-details">
+                  <div class="product-topline">
+                    <span class="product-category">{item.category}</span>
+                    <span class="product-sku">{item.sku}</span>
+                  </div>
+                  <h3 class="product-name"><a class="product-name-link" href={detailUrl}>{item.name}</a></h3>
+                  <p class="product-description">{item.description}</p>
+                  <ul class="spec-list">
+                    {item.specs.slice(0, 3).map((spec) => (
+                      <li><span class="spec-key">{spec.key}:</span> <span class="spec-value">{spec.value}</span></li>
+                    ))}
+                  </ul>
+                  <div class="product-footer">
+                    <span class="product-price">{itemPrice}</span>
+                    {item.inStock ? (
+                      <a class="order-button" href={itemWhatsappUrl} target="_blank" rel="noopener noreferrer">Order on WhatsApp ↗</a>
+                    ) : (
+                      <span class="order-button disabled" aria-disabled="true">Currently unavailable</span>
+                    )}
+                  </div>
                 </div>
-                <h3 class="product-name"><a class="product-name-link" href={`/products/${item.slug}.html`}>{item.name}</a></h3>
-                <p class="product-description">{item.description}</p>
-                <div class="product-footer">
-                  <span class="product-price">NPR {item.price.toLocaleString('en-NP')}</span>
-                  <a class="order-button" href={`/products/${item.slug}.html`}>View details ↗</a>
-                </div>
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
       </section>
     )}
@@ -201,12 +251,33 @@ const productSchema = !catalog.isSample
 
   <WhatsAppFloat />
 
+  {productImages.length > 1 && (
+    <script>
+      const primaryImage = document.getElementById('primary-product-image');
+      document.querySelectorAll('.detail-thumbnail').forEach((thumbnail) => {
+        thumbnail.addEventListener('click', () => {
+          primaryImage.src = thumbnail.dataset.imageSrc;
+          primaryImage.alt = thumbnail.dataset.imageAlt;
+          document.querySelectorAll('.detail-thumbnail').forEach((item) => {
+            const isActive = item === thumbnail;
+            item.classList.toggle('active', isActive);
+            item.setAttribute('aria-pressed', String(isActive));
+          });
+        });
+      });
+    </script>
+  )}
+
   <footer class="site-footer">
     <a class="brand footer-brand" href="/">
       <span class="brand-mark" aria-hidden="true">A<span>+</span></span>
       <span class="brand-name">AARAV<span class="brand-sub">COMPONENTS</span></span>
     </a>
     <span>Built for curious minds in Nepal.</span>
+    <address class="footer-contact" aria-label="Contact information">
+      <a href="tel:+9779868250580">+977-9868250580</a>
+      <span>Address: Kharitar, Nagarjun-4, Kathmandu</span>
+    </address>
     <a href="/store.html">← Back to store</a>
   </footer>
 </body>

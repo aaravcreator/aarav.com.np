@@ -7,14 +7,11 @@ import { join, resolve } from 'node:path';
 const projectRoot = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const catalogPath = join(projectRoot, 'store-products.json');
 const productsDirectory = join(projectRoot, 'public', 'products');
+const productSamplePath = join(projectRoot, 'product-sample.json');
 const dashboardPath = fileURLToPath(new URL('./product-dashboard.html', import.meta.url));
 const maxImageBytes = 5 * 1024 * 1024;
-const maxRequestBytes = 7 * 1024 * 1024;
-const imageTypes = new Map([
-  ['image/jpeg', '.jpg'],
-  ['image/png', '.png'],
-  ['image/webp', '.webp']
-]);
+const maxImagesPerProduct = 8;
+const maxRequestBytes = 56 * 1024 * 1024;
 
 const port = Number(process.env.DASHBOARD_PORT || 4179);
 if (!Number.isInteger(port) || port < 1 || port > 65535) {
@@ -80,28 +77,29 @@ function decodeImage(dataUrl) {
     throw new RequestError(400, 'Choose a JPEG, PNG, or WebP product image.');
   }
 
-  const match = dataUrl.match(/^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/]+={0,2})$/);
+  const match = dataUrl.match(/^data:[^,]*;base64,([A-Za-z0-9+/]+={0,2})$/);
   if (!match) {
     throw new RequestError(400, 'Image must be a valid JPEG, PNG, or WebP file.');
   }
 
-  const [, mimeType, encoded] = match;
+  const [, encoded] = match;
   const image = Buffer.from(encoded, 'base64');
   if (!image.length || image.length > maxImageBytes) {
     throw new RequestError(413, 'Image must be smaller than 5 MB.');
   }
 
-  const isJpeg = mimeType === 'image/jpeg' && image[0] === 0xff && image[1] === 0xd8 && image[2] === 0xff;
-  const isPng = mimeType === 'image/png' && image.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
-  const isWebp = mimeType === 'image/webp'
+  const isJpeg = image.length >= 3 && image[0] === 0xff && image[1] === 0xd8 && image[2] === 0xff;
+  const isPng = image.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
+  const isWebp = image.length >= 12
     && image.toString('ascii', 0, 4) === 'RIFF'
     && image.toString('ascii', 8, 12) === 'WEBP';
+  const extension = isJpeg ? '.jpg' : isPng ? '.png' : isWebp ? '.webp' : null;
 
-  if (!isJpeg && !isPng && !isWebp) {
-    throw new RequestError(400, 'The selected file contents do not match its image type.');
+  if (!extension) {
+    throw new RequestError(400, 'Image contents are not JPEG, PNG, or WebP. Convert HEIC/HEIF/AVIF images to one of these formats and retry.');
   }
 
-  return { image, extension: imageTypes.get(mimeType) };
+  return { image, extension };
 }
 
 async function saveProductImage(slug, dataUrl) {
@@ -119,6 +117,25 @@ async function saveProductImage(slug, dataUrl) {
   return { url: `/products/${filename}`, path: imagePath };
 }
 
+async function saveProductImages(slug, dataUrls) {
+  if (!Array.isArray(dataUrls) || dataUrls.length < 1 || dataUrls.length > maxImagesPerProduct) {
+    throw new RequestError(400, `Choose between 1 and ${maxImagesPerProduct} product images.`);
+  }
+
+  const savedImages = [];
+  try {
+    for (const [index, dataUrl] of dataUrls.entries()) {
+      const imageSlug = index === 0 ? slug : `${slug}-${index + 1}`;
+      savedImages.push(await saveProductImage(imageSlug, dataUrl));
+    }
+  } catch (error) {
+    await Promise.all(savedImages.map((savedImage) => removeWrittenImage(savedImage.path)));
+    throw error;
+  }
+
+  return savedImages;
+}
+
 async function removeWrittenImage(imagePath) {
   try {
     await unlink(imagePath);
@@ -129,11 +146,22 @@ async function removeWrittenImage(imagePath) {
   }
 }
 
+function productImages(product) {
+  return Array.isArray(product.images) && product.images.length
+    ? product.images
+    : product.image ? [product.image] : [];
+}
+
 async function removeUnusedProductImage(imageUrl, products) {
   const match = typeof imageUrl === 'string'
     ? imageUrl.match(/^\/products\/([a-z0-9][a-z0-9._-]*\.(?:jpg|png|webp))$/i)
     : null;
-  if (!match || match[1].includes('..') || products.some((product) => product.image === imageUrl)) {
+  if (!match
+    || match[1].includes('..')
+    || /^default_electronics_placeholder\./i.test(match[1])
+    || products.some((product) => (
+      product.image === imageUrl || productImages(product).includes(imageUrl)
+    ))) {
     return undefined;
   }
 
@@ -147,6 +175,66 @@ async function removeUnusedProductImage(imageUrl, products) {
   }
 }
 
+function imageDataUrlsFromInput(input) {
+  if (input.imageDataUrls === undefined) {
+    return input.imageDataUrl ? [input.imageDataUrl] : [];
+  }
+  if (!Array.isArray(input.imageDataUrls)) {
+    throw new RequestError(400, 'Product images must be provided as a list.');
+  }
+  return input.imageDataUrls;
+}
+
+function productImageUrlsFromInput(input) {
+  if (input.images !== undefined && !Array.isArray(input.images)) {
+    throw new RequestError(400, 'Product image URLs must be provided as a list.');
+  }
+  const imageUrls = Array.isArray(input.images) && input.images.length
+    ? input.images
+    : input.image ? [input.image] : [];
+  if (imageUrls.length > maxImagesPerProduct) {
+    throw new RequestError(400, `A product can have up to ${maxImagesPerProduct} images.`);
+  }
+
+  const normalizedUrls = imageUrls.map((imageUrl) => {
+    if (typeof imageUrl !== 'string' || !imageUrl.trim() || imageUrl.length > 2048) {
+      throw new RequestError(400, 'Each product image must have a valid URL.');
+    }
+    const value = imageUrl.trim();
+    if (/^\/products\/[a-z0-9][a-z0-9._-]*\.(?:jpg|png|webp)$/i.test(value) && !value.includes('..')) {
+      return value;
+    }
+
+    let url;
+    try {
+      url = new URL(value);
+    } catch {
+      throw new RequestError(400, 'Use an HTTPS image URL or an existing /products/ image path.');
+    }
+    if (url.protocol !== 'https:' || !url.hostname || url.username || url.password) {
+      throw new RequestError(400, 'Use an HTTPS image URL or an existing /products/ image path.');
+    }
+    return value;
+  });
+  if (new Set(normalizedUrls).size !== normalizedUrls.length) {
+    throw new RequestError(400, 'Product image URLs must be unique.');
+  }
+  return normalizedUrls;
+}
+
+async function validateLocalProductImages(imageUrls) {
+  for (const imageUrl of imageUrls.filter((value) => value.startsWith('/products/'))) {
+    try {
+      await access(join(productsDirectory, imageUrl.slice('/products/'.length)));
+    } catch (error) {
+      if (error.code === 'ENOENT') {
+        throw new RequestError(400, 'A local product image was not found. Upload it first or use an HTTPS image URL.');
+      }
+      throw error;
+    }
+  }
+}
+
 function validateProduct(input) {
   if (!input || typeof input !== 'object' || Array.isArray(input)) {
     throw new RequestError(400, 'Product data is missing or invalid.');
@@ -156,6 +244,21 @@ function validateProduct(input) {
   const sku = typeof input.sku === 'string' ? input.sku.trim() : '';
   const category = typeof input.category === 'string' ? input.category.trim() : '';
   const description = typeof input.description === 'string' ? input.description.trim() : '';
+  if ((input.seoTitle !== undefined && typeof input.seoTitle !== 'string')
+    || (input.seoDescription !== undefined && typeof input.seoDescription !== 'string')) {
+    throw new RequestError(400, 'SEO title and description must be text.');
+  }
+  const seoTitle = typeof input.seoTitle === 'string' ? input.seoTitle.trim() : '';
+  const seoDescription = typeof input.seoDescription === 'string' ? input.seoDescription.trim() : '';
+  if (input.seoKeywords !== undefined && !Array.isArray(input.seoKeywords)) {
+    throw new RequestError(400, 'SEO keywords must be provided as a list.');
+  }
+  const seoKeywords = (input.seoKeywords || []).map((keyword) => {
+    if (typeof keyword !== 'string') {
+      throw new RequestError(400, 'Each SEO keyword must be text.');
+    }
+    return keyword.trim();
+  }).filter(Boolean);
   const imageAlt = typeof input.imageAlt === 'string' ? input.imageAlt.trim() : '';
   const price = Number(input.price);
   if (!Array.isArray(input.specs) || input.specs.length > 12) {
@@ -179,6 +282,12 @@ function validateProduct(input) {
     throw new RequestError(400, 'Enter a valid price in NPR (up to two decimal places).');
   }
   if (!description || description.length > 600) throw new RequestError(400, 'Description is required and must be 600 characters or fewer.');
+  if (seoTitle.length > 100) throw new RequestError(400, 'SEO title must be 100 characters or fewer.');
+  if (seoDescription.length > 300) throw new RequestError(400, 'SEO description must be 300 characters or fewer.');
+  if (seoKeywords.length > 20) throw new RequestError(400, 'Add up to 20 SEO keywords.');
+  if (seoKeywords.some((keyword) => keyword.length > 80)) {
+    throw new RequestError(400, 'Each SEO keyword must be 80 characters or fewer.');
+  }
   if (specs.some((spec) => !spec.key || !spec.value)) {
     throw new RequestError(400, 'Enter both a name and a value for each specification.');
   }
@@ -194,6 +303,9 @@ function validateProduct(input) {
     sku,
     category,
     description,
+    seoTitle,
+    seoDescription,
+    seoKeywords,
     imageAlt: imageAlt.slice(0, 160) || name,
     price,
     specs,
@@ -223,16 +335,30 @@ async function addProduct(input) {
     }
 
     product.slug = uniqueSlug(product.slug, catalog.products);
-    const savedImage = await saveProductImage(product.slug, input.imageDataUrl);
+    const imageUrls = productImageUrlsFromInput(input);
+    const imageDataUrls = imageDataUrlsFromInput(input);
+    await validateLocalProductImages(imageUrls);
+    if (imageUrls.length && imageDataUrls.length) {
+      throw new RequestError(400, 'Provide image URLs or upload image files, not both.');
+    }
+    if (!imageUrls.length && !imageDataUrls.length) {
+      throw new RequestError(400, 'Add at least one product image URL or upload an image.');
+    }
+    const savedImages = imageUrls.length ? [] : await saveProductImages(product.slug, imageDataUrls);
+    const images = imageUrls.length ? imageUrls : savedImages.map((savedImage) => savedImage.url);
     const nextProduct = {
       sku: product.sku,
       slug: product.slug,
       name: product.name,
       category: product.category,
       price: product.price,
-      image: savedImage.url,
+      image: images[0],
+      images,
       imageAlt: product.imageAlt,
       description: product.description,
+      seoTitle: product.seoTitle,
+      seoDescription: product.seoDescription,
+      seoKeywords: product.seoKeywords,
       specs: product.specs,
       inStock: product.inStock
     };
@@ -241,7 +367,7 @@ async function addProduct(input) {
       catalog.products.push(nextProduct);
       await saveCatalogAtomically(catalog);
     } catch (error) {
-      await removeWrittenImage(savedImage.path);
+      await Promise.all(savedImages.map((savedImage) => removeWrittenImage(savedImage.path)));
       throw error;
     }
 
@@ -268,16 +394,39 @@ async function updateProduct(slug, input) {
     const previousProduct = catalog.products[productIndex];
     const otherProducts = catalog.products.filter((_, index) => index !== productIndex);
     product.slug = uniqueSlug(product.slug, otherProducts);
-    const savedImage = input.imageDataUrl ? await saveProductImage(product.slug, input.imageDataUrl) : undefined;
+    const previousImages = productImages(previousProduct);
+    const retainedImages = input.retainedImages === undefined ? previousImages : input.retainedImages;
+    if (!Array.isArray(retainedImages)
+      || retainedImages.length > maxImagesPerProduct
+      || retainedImages.some((image) => typeof image !== 'string' || !previousImages.includes(image))
+      || new Set(retainedImages).size !== retainedImages.length) {
+      throw new RequestError(400, 'Keep only images that already belong to this product.');
+    }
+    const newImageDataUrls = imageDataUrlsFromInput(input);
+    if (retainedImages.length + newImageDataUrls.length > maxImagesPerProduct) {
+      throw new RequestError(400, `A product can have up to ${maxImagesPerProduct} images.`);
+    }
+    if (retainedImages.length + newImageDataUrls.length === 0) {
+      throw new RequestError(400, 'Keep at least one product image.');
+    }
+
+    const savedImages = newImageDataUrls.length
+      ? await saveProductImages(product.slug, newImageDataUrls)
+      : [];
+    const images = [...retainedImages, ...savedImages.map((savedImage) => savedImage.url)];
     const nextProduct = {
       sku: product.sku,
       slug: product.slug,
       name: product.name,
       category: product.category,
       price: product.price,
-      image: savedImage?.url || previousProduct.image,
+      image: images[0],
+      images,
       imageAlt: product.imageAlt,
       description: product.description,
+      seoTitle: product.seoTitle,
+      seoDescription: product.seoDescription,
+      seoKeywords: product.seoKeywords,
       specs: product.specs,
       inStock: product.inStock
     };
@@ -286,12 +435,16 @@ async function updateProduct(slug, input) {
     try {
       await saveCatalogAtomically(catalog);
     } catch (error) {
-      if (savedImage) await removeWrittenImage(savedImage.path);
+      await Promise.all(savedImages.map((savedImage) => removeWrittenImage(savedImage.path)));
       throw error;
     }
 
-    const warning = savedImage && savedImage.url !== previousProduct.image
-      ? await removeUnusedProductImage(previousProduct.image, catalog.products)
+    let cleanupFailed = false;
+    for (const image of previousImages.filter((url) => !images.includes(url))) {
+      if (await removeUnusedProductImage(image, catalog.products)) cleanupFailed = true;
+    }
+    const warning = cleanupFailed
+      ? 'The catalog was saved, but one or more unused local images could not be removed.'
       : undefined;
     return { product: nextProduct, warning };
   });
@@ -308,7 +461,13 @@ async function deleteProduct(slug) {
 
     const [product] = catalog.products.splice(productIndex, 1);
     await saveCatalogAtomically(catalog);
-    const warning = await removeUnusedProductImage(product.image, catalog.products);
+    let cleanupFailed = false;
+    for (const image of productImages(product)) {
+      if (await removeUnusedProductImage(image, catalog.products)) cleanupFailed = true;
+    }
+    const warning = cleanupFailed
+      ? 'The product was deleted, but one or more unused local images could not be removed.'
+      : undefined;
     return { product, warning };
   });
 
@@ -371,6 +530,18 @@ const server = createServer(async (request, response) => {
         'Content-Security-Policy': "default-src 'self'; img-src 'self' blob: data: https://images.unsplash.com; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"
       });
       response.end(html);
+      return;
+    }
+
+    if (request.method === 'GET' && url.pathname === '/product-sample.json') {
+      const sample = await readFile(productSamplePath);
+      response.writeHead(200, {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Content-Disposition': 'attachment; filename="sample-product.json"',
+        'Cache-Control': 'no-store',
+        'X-Content-Type-Options': 'nosniff'
+      });
+      response.end(sample);
       return;
     }
 

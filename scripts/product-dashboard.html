@@ -152,8 +152,11 @@
     .file-picker strong { color: #d9e6f4; font-size: 11px; }
     .file-picker small { color: var(--quiet); font-size: 10px; }
     input[type="file"] { max-width: 100%; color: var(--muted); font-size: 10px; }
-    .image-preview { width: 100%; max-height: 220px; display: none; border-radius: 12px; object-fit: contain; background: #07101d; }
-    .image-preview.visible { display: block; }
+    .image-previews { display: grid; grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); gap: 8px; }
+    .image-preview-item { position: relative; aspect-ratio: 1; overflow: hidden; border: 1px solid #6c8bac3d; border-radius: 12px; background: #07101d; }
+    .image-preview-item img { width: 100%; height: 100%; display: block; object-fit: cover; }
+    .image-preview-remove { position: absolute; top: 4px; right: 4px; width: 24px; height: 24px; border: 1px solid #ffffff50; border-radius: 50%; background: #08111fd9; color: #fff; font-size: 15px; line-height: 1; }
+    .image-preview-remove:hover { background: #a53838; }
     .image-name { color: var(--muted); font-size: 10px; overflow-wrap: anywhere; }
     .stock-toggle { display: flex; flex-direction: row; align-items: center; gap: 10px; }
     .stock-toggle input { width: 16px; height: 16px; accent-color: var(--orange); }
@@ -175,6 +178,22 @@
     .form-status { min-height: 18px; margin: 0; color: #b8c8db; font-size: 11px; line-height: 1.5; }
     .form-status.error { color: #ff9a87; }
     .form-status.success { color: #81d8b7; }
+    .json-tools { padding: 18px 24px 21px; border-top: 1px solid #7092b51e; }
+    .json-tools summary { display: flex; flex-direction: column; gap: 5px; cursor: pointer; color: #dce8f5; font-size: 12px; font-weight: 650; }
+    .json-tools summary::marker { color: var(--orange); }
+    .json-tools summary span { color: var(--quiet); font-size: 10px; font-weight: 400; line-height: 1.5; }
+    .json-tools-content { display: grid; gap: 14px; padding-top: 17px; }
+    .json-tools label { display: block; margin-bottom: 7px; }
+    .json-tools textarea { min-height: 185px; font: 10px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .json-actions, .sample-json-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .json-submit-button { min-height: 36px; padding: 0 15px; border: 0; border-radius: 999px; background: linear-gradient(105deg, #ff873b, #ffa552); color: #172235; font-size: 11px; font-weight: 700; }
+    .json-submit-button:disabled { cursor: wait; opacity: .6; }
+    .json-secondary-button { min-height: 34px; display: inline-flex; align-items: center; justify-content: center; padding: 0 12px; border: 1px solid #6c8bac55; border-radius: 999px; background: #0a162778; color: #b7c8dc; font-size: 10px; text-decoration: none; }
+    .json-secondary-button:hover { border-color: #58aaffad; color: var(--blue); }
+    .json-status { min-height: 17px; margin: 0; color: #b8c8db; font-size: 10px; line-height: 1.5; }
+    .json-status.error { color: #ff9a87; }
+    .json-status.success { color: #81d8b7; }
+    .sample-json { max-height: 240px; overflow: auto; padding: 12px; border: 1px solid #6c8bac3d; border-radius: 11px; background: #0a1627b8; color: #c6d4e4; font: 10px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
     .product-list { max-height: 690px; overflow: auto; padding: 7px 18px 18px; }
     .product-row { display: grid; grid-template-columns: 54px minmax(0, 1fr) auto; align-items: center; gap: 9px 12px; padding: 13px 5px; border-bottom: 1px solid #7092b51c; }
     .product-row:last-child { border-bottom: 0; }
@@ -201,6 +220,7 @@
       .panel { border-radius: 18px; }
       .panel-heading { padding: 19px 18px 15px; }
       form { padding: 17px 18px 20px; }
+      .json-tools { padding: 16px 18px 19px; }
       .submit-row { align-items: flex-start; flex-direction: column; }
       .product-list { padding-right: 11px; padding-left: 11px; }
       .product-row { grid-template-columns: 46px minmax(0, 1fr) auto; gap: 8px; }
@@ -268,20 +288,35 @@
               <textarea id="description" name="description" maxlength="600" placeholder="What does this component do? What is it useful for?" required></textarea>
             </div>
             <div class="field full">
+              <label for="seo-title">SEO title <span class="field-hint">(optional, up to 100 characters)</span></label>
+              <input id="seo-title" name="seoTitle" type="text" maxlength="100" placeholder="Product name | Aarav Components">
+              <span class="field-hint">Used for the browser title and search/social preview. Leave blank to use the product name.</span>
+            </div>
+            <div class="field full">
+              <label for="seo-description">SEO description <span class="field-hint">(optional, up to 300 characters)</span></label>
+              <textarea id="seo-description" name="seoDescription" maxlength="300" placeholder="A short, useful summary for search results"></textarea>
+              <span class="field-hint">Used for search results and social previews. Leave blank to use the product description.</span>
+            </div>
+            <div class="field full">
+              <label for="seo-keywords">SEO keywords <span class="field-hint">(optional, up to 20 phrases)</span></label>
+              <textarea id="seo-keywords" name="seoKeywords" maxlength="1619" placeholder="TTP223 touch sensor&#10;touch sensor module&#10;electronics components Nepal"></textarea>
+              <span class="field-hint">Enter one keyword or phrase per line. Each can be up to 80 characters.</span>
+            </div>
+            <div class="field full">
               <span class="field-label">Specifications</span>
               <div class="spec-rows" id="spec-rows"></div>
               <button class="add-spec-button" id="add-spec-button" type="button">+ Add specification</button>
               <span class="field-hint">Optional. Add up to 12 name/value pairs, such as “Working Voltage” and “3.3V–5V”.</span>
             </div>
             <div class="field full">
-              <span class="field-label">Product image</span>
+              <span class="field-label">Product images</span>
               <div class="file-picker">
                 <span class="upload-icon" aria-hidden="true">↑</span>
-                <strong>Choose a product photo</strong>
-                <small>JPEG, PNG, or WebP · up to 5 MB</small>
-                <input id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp" aria-label="Choose a product image">
+                <strong>Choose product photos</strong>
+                <small>JPEG, PNG, or WebP · 5 MB each · up to 8 images, first is the cover</small>
+                <input id="image" name="images" type="file" accept="image/jpeg,image/png,image/webp" multiple aria-label="Choose product images">
               </div>
-              <img class="image-preview" id="image-preview" alt="Selected product preview">
+              <div class="image-previews" id="image-previews" aria-live="polite"></div>
               <span class="image-name" id="image-name"></span>
             </div>
             <div class="field full">
@@ -301,6 +336,30 @@
             <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
           </div>
         </form>
+        <details class="json-tools">
+          <summary>
+            Add a product from JSON
+            <span>Paste one product object, or copy/download the example below. Use HTTPS image URLs or existing /products/ image paths.</span>
+          </summary>
+          <div class="json-tools-content">
+            <div>
+              <label for="json-product-input">Product JSON</label>
+              <textarea id="json-product-input" spellcheck="false" placeholder='{"name":"...","sku":"...","category":"..."}'></textarea>
+            </div>
+            <div class="json-actions">
+              <button class="json-submit-button" id="import-json-button" type="button">Add product from JSON</button>
+              <p class="json-status" id="json-import-status" role="status" aria-live="polite"></p>
+            </div>
+            <div>
+              <span class="field-label">Sample product JSON</span>
+              <pre class="sample-json" id="sample-json"></pre>
+              <div class="sample-json-actions">
+                <button class="json-secondary-button" id="copy-sample-button" type="button">Copy sample</button>
+                <a class="json-secondary-button" id="download-sample-button" href="/product-sample.json" download="sample-product.json">Download sample</a>
+              </div>
+            </div>
+          </div>
+        </details>
       </section>
 
       <aside class="panel">
@@ -324,11 +383,17 @@
     const formHeading = document.getElementById('form-heading');
     const cancelEditButton = document.getElementById('cancel-edit-button');
     const imageInput = document.getElementById('image');
-    const imagePreview = document.getElementById('image-preview');
+    const imagePreviews = document.getElementById('image-previews');
     const imageName = document.getElementById('image-name');
     const specRows = document.getElementById('spec-rows');
     const addSpecButton = document.getElementById('add-spec-button');
-    let previewUrl = '';
+    const jsonInput = document.getElementById('json-product-input');
+    const jsonImportButton = document.getElementById('import-json-button');
+    const jsonImportStatus = document.getElementById('json-import-status');
+    let sampleProduct;
+    let previewUrls = [];
+    let retainedImages = [];
+    let selectedImageFiles = [];
     let editingSlug = '';
     let catalogProducts = [];
 
@@ -373,18 +438,126 @@
       statusMessage.className = `form-status ${kind}`;
     }
 
+    function setJsonStatus(message, kind = '') {
+      jsonImportStatus.textContent = message;
+      jsonImportStatus.className = `json-status ${kind}`;
+    }
+
+    function downloadJson(filename, value) {
+      const blob = new Blob([`${JSON.stringify(value, null, 2)}\n`], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = filename;
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function exportProduct(product) {
+      const images = Array.isArray(product.images) && product.images.length
+        ? product.images
+        : product.image ? [product.image] : [];
+      const data = {
+        sku: product.sku,
+        slug: product.slug,
+        name: product.name,
+        category: product.category,
+        price: product.price,
+        image: images[0],
+        images,
+        imageAlt: product.imageAlt || product.name,
+        description: product.description,
+        seoTitle: product.seoTitle || '',
+        seoDescription: product.seoDescription || '',
+        seoKeywords: Array.isArray(product.seoKeywords) ? product.seoKeywords : [],
+        specs: product.specs || [],
+        inStock: product.inStock === true
+      };
+      const filename = `${product.slug || product.sku || 'product'}.json`.replace(/[^a-z0-9._-]/gi, '-');
+      downloadJson(filename, data);
+    }
+
+    async function loadSampleProduct() {
+      const response = await fetch('/product-sample.json', { cache: 'no-store' });
+      if (!response.ok) throw new Error('Could not load the sample product JSON.');
+      sampleProduct = await response.json();
+      document.getElementById('sample-json').textContent = JSON.stringify(sampleProduct, null, 2);
+      return sampleProduct;
+    }
+
+    loadSampleProduct().catch((error) => setJsonStatus(error.message || 'Could not load the sample product JSON.', 'error'));
+
+    document.getElementById('copy-sample-button').addEventListener('click', async () => {
+      try {
+        const product = sampleProduct || await loadSampleProduct();
+        await navigator.clipboard.writeText(JSON.stringify(product, null, 2));
+        setJsonStatus('Sample JSON copied to clipboard.', 'success');
+      } catch {
+        setJsonStatus('Could not access the clipboard. Select and copy the sample text instead.', 'error');
+      }
+    });
+    document.getElementById('download-sample-button').addEventListener('click', () => setJsonStatus('Sample JSON download started.'));
+
+    function renderImagePreviews() {
+      previewUrls.forEach((url) => URL.revokeObjectURL(url));
+      previewUrls = [];
+      imagePreviews.replaceChildren();
+
+      function appendPreview(src, alt, label, onRemove) {
+        const item = document.createElement('div');
+        item.className = 'image-preview-item';
+        const image = document.createElement('img');
+        image.src = src;
+        image.alt = alt;
+        const removeButton = document.createElement('button');
+        removeButton.className = 'image-preview-remove';
+        removeButton.type = 'button';
+        removeButton.textContent = '×';
+        removeButton.setAttribute('aria-label', label);
+        removeButton.addEventListener('click', onRemove);
+        item.append(image, removeButton);
+        imagePreviews.append(item);
+      }
+
+      retainedImages.forEach((url, index) => {
+        appendPreview(url, `Current product image ${index + 1}`, `Remove image ${index + 1}`, () => {
+          retainedImages.splice(index, 1);
+          renderImagePreviews();
+        });
+      });
+
+      selectedImageFiles.forEach((file, index) => {
+        const url = URL.createObjectURL(file);
+        previewUrls.push(url);
+        appendPreview(url, file.name, `Remove selected image ${index + 1}`, () => {
+          selectedImageFiles.splice(index, 1);
+          const transfer = new DataTransfer();
+          selectedImageFiles.forEach((selectedFile) => transfer.items.add(selectedFile));
+          imageInput.files = transfer.files;
+          renderImagePreviews();
+        });
+      });
+
+      const currentCount = retainedImages.length;
+      const selectedCount = selectedImageFiles.length;
+      imageName.textContent = currentCount || selectedCount
+        ? `${currentCount} current image${currentCount === 1 ? '' : 's'} · ${selectedCount} new image${selectedCount === 1 ? '' : 's'}`
+        : '';
+    }
+
     function resetEditor() {
       form.reset();
-      if (previewUrl) URL.revokeObjectURL(previewUrl);
-      previewUrl = '';
       editingSlug = '';
+      retainedImages = [];
+      selectedImageFiles = [];
+      imageInput.value = '';
+      renderImagePreviews();
       specRows.replaceChildren();
       addSpecButton.disabled = false;
       addSpecificationRow();
       addSpecificationRow();
-      imagePreview.classList.remove('visible');
-      imagePreview.removeAttribute('src');
-      imageName.textContent = '';
       document.getElementById('in-stock').checked = true;
       formHeading.textContent = 'Add a product';
       submitButton.textContent = 'Add product';
@@ -398,6 +571,11 @@
       document.getElementById('category').value = product.category;
       document.getElementById('price').value = product.price;
       document.getElementById('description').value = product.description;
+      document.getElementById('seo-title').value = product.seoTitle || '';
+      document.getElementById('seo-description').value = product.seoDescription || '';
+      document.getElementById('seo-keywords').value = Array.isArray(product.seoKeywords)
+        ? product.seoKeywords.join('\n')
+        : '';
       document.getElementById('image-alt').value = product.imageAlt || '';
       document.getElementById('in-stock').checked = product.inStock;
 
@@ -405,16 +583,16 @@
       product.specs.forEach((spec) => addSpecificationRow(spec.key, spec.value));
       if (!product.specs.length) addSpecificationRow();
 
-      if (previewUrl) URL.revokeObjectURL(previewUrl);
-      previewUrl = '';
       imageInput.value = '';
-      imagePreview.src = product.image;
-      imagePreview.classList.add('visible');
-      imageName.textContent = 'Current image. Choose a new file to replace it.';
+      retainedImages = Array.isArray(product.images) && product.images.length
+        ? [...product.images]
+        : [product.image];
+      selectedImageFiles = [];
+      renderImagePreviews();
       formHeading.textContent = `Edit ${product.name}`;
       submitButton.textContent = 'Save changes';
       cancelEditButton.hidden = false;
-      setStatus('Leave the image field empty to keep the current image.');
+      setStatus('Remove images you no longer want, or select extra photos. The first image is the cover.');
       form.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
@@ -441,7 +619,10 @@
       const categories = [...new Set(products.map((product) => product.category))];
       document.getElementById('product-count').textContent = products.length;
       document.getElementById('category-count').textContent = categories.length;
-      document.getElementById('image-count').textContent = products.filter((product) => product.image?.startsWith('/products/')).length;
+      document.getElementById('image-count').textContent = products.reduce((count, product) => {
+        const images = Array.isArray(product.images) && product.images.length ? product.images : [product.image];
+        return count + images.filter((image) => typeof image === 'string' && image.startsWith('/products/')).length;
+      }, 0);
       document.getElementById('sample-warning').classList.toggle('visible', catalog.isSample === true);
 
       const options = document.getElementById('category-options');
@@ -483,13 +664,19 @@
         editButton.dataset.action = 'edit';
         editButton.dataset.slug = product.slug;
         editButton.textContent = 'Edit';
+        const exportButton = document.createElement('button');
+        exportButton.className = 'catalog-action-button';
+        exportButton.type = 'button';
+        exportButton.dataset.action = 'export';
+        exportButton.dataset.slug = product.slug;
+        exportButton.textContent = 'Export JSON';
         const deleteButton = document.createElement('button');
         deleteButton.className = 'catalog-action-button delete';
         deleteButton.type = 'button';
         deleteButton.dataset.action = 'delete';
         deleteButton.dataset.slug = product.slug;
         deleteButton.textContent = 'Delete';
-        actions.append(editButton, deleteButton);
+        actions.append(editButton, exportButton, deleteButton);
         info.append(name, sku);
         row.append(image, info, price, actions);
         return row;
@@ -507,6 +694,11 @@
 
       if (button.dataset.action === 'edit') {
         startEditing(product);
+        return;
+      }
+
+      if (button.dataset.action === 'export') {
+        exportProduct(product);
         return;
       }
 
@@ -534,24 +726,78 @@
     }
 
     imageInput.addEventListener('change', () => {
-      const file = imageInput.files[0];
-      if (previewUrl) URL.revokeObjectURL(previewUrl);
-      previewUrl = '';
-      imagePreview.classList.remove('visible');
-      imageName.textContent = '';
-      if (!file) return;
-
-      if (file.size > 5 * 1024 * 1024) {
+      const files = [...imageInput.files];
+      if (files.some((file) => file.size > 5 * 1024 * 1024)) {
         imageInput.value = '';
-        setStatus('Choose an image smaller than 5 MB.', 'error');
+        selectedImageFiles = [];
+        renderImagePreviews();
+        setStatus('Each image must be smaller than 5 MB.', 'error');
+        return;
+      }
+      if (retainedImages.length + files.length > 8) {
+        imageInput.value = '';
+        selectedImageFiles = [];
+        renderImagePreviews();
+        setStatus('A product can have up to 8 images. Remove an existing image before adding more.', 'error');
         return;
       }
 
-      previewUrl = URL.createObjectURL(file);
-      imagePreview.src = previewUrl;
-      imagePreview.classList.add('visible');
-      imageName.textContent = `${file.name} · ${(file.size / 1024).toFixed(0)} KB`;
+      selectedImageFiles = files;
+      renderImagePreviews();
       setStatus('');
+    });
+
+    jsonImportButton.addEventListener('click', async () => {
+      let parsed;
+      try {
+        parsed = JSON.parse(jsonInput.value);
+      } catch {
+        setJsonStatus('Enter valid JSON for one product.', 'error');
+        return;
+      }
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        setJsonStatus('Product JSON must be one object, not an array or a catalog.', 'error');
+        return;
+      }
+      if (parsed.images !== undefined && !Array.isArray(parsed.images)) {
+        setJsonStatus('The images field must be an array of image URLs.', 'error');
+        return;
+      }
+
+      const payload = {
+        name: parsed.name,
+        sku: parsed.sku,
+        category: parsed.category,
+        price: parsed.price,
+        description: parsed.description,
+        seoTitle: parsed.seoTitle ?? '',
+        seoDescription: parsed.seoDescription ?? '',
+        seoKeywords: parsed.seoKeywords ?? [],
+        images: parsed.images?.length ? parsed.images : parsed.image ? [parsed.image] : [],
+        imageAlt: parsed.imageAlt || '',
+        specs: parsed.specs ?? [],
+        inStock: parsed.inStock === undefined ? true : parsed.inStock
+      };
+
+      jsonImportButton.disabled = true;
+      setJsonStatus('Adding product…');
+      try {
+        const response = await fetch('/api/products', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || 'Could not add product.');
+
+        jsonInput.value = '';
+        await loadCatalog();
+        setJsonStatus(`${result.product.name} was added. Run npm run build to refresh the store.`, 'success');
+      } catch (error) {
+        setJsonStatus(error.message || 'Could not add product. Check the dashboard terminal.', 'error');
+      } finally {
+        jsonImportButton.disabled = false;
+      }
     });
 
     form.addEventListener('submit', async (event) => {
@@ -560,9 +806,12 @@
 
       const productSlug = editingSlug;
       const isEditing = Boolean(productSlug);
-      const file = imageInput.files[0];
-      if (!isEditing && !file) {
-        setStatus('Choose a product image before saving.', 'error');
+      if (!isEditing && !selectedImageFiles.length) {
+        setStatus('Choose at least one product image before saving.', 'error');
+        return;
+      }
+      if (isEditing && retainedImages.length + selectedImageFiles.length === 0) {
+        setStatus('Keep at least one product image.', 'error');
         return;
       }
 
@@ -584,10 +833,14 @@
           category: formData.get('category'),
           price: Number(formData.get('price')),
           description: formData.get('description'),
+          seoTitle: formData.get('seoTitle'),
+          seoDescription: formData.get('seoDescription'),
+          seoKeywords: formData.get('seoKeywords').split(/\r?\n/).map((keyword) => keyword.trim()).filter(Boolean),
           specs,
           imageAlt: formData.get('imageAlt'),
           inStock: formData.has('inStock'),
-          imageDataUrl: file ? await makeImageDataUrl(file) : ''
+          retainedImages: isEditing ? retainedImages : [],
+          imageDataUrls: await Promise.all(selectedImageFiles.map(makeImageDataUrl))
         };
         const response = await fetch(productSlug ? `/api/products/${encodeURIComponent(productSlug)}` : '/api/products', {
           method: isEditing ? 'PATCH' : 'POST',
