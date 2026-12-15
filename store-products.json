@@ -378,6 +378,157 @@
         }
       ],
       "inStock": true
+    },
+    {
+      "sku": "RASPBERRY-PI-PICO-2-RP2350",
+      "slug": "raspberry-pi-pico-2-rp2350-development-board",
+      "name": "Raspberry Pi Pico 2 RP2350 Development Board",
+      "category": "Development Boards",
+      "price": 1999,
+      "image": "/products/raspberry-pi-pico-2-rp2350-development-board.jpg",
+      "images": [
+        "/products/raspberry-pi-pico-2-rp2350-development-board.jpg"
+      ],
+      "imageAlt": "Raspberry Pi Pico 2 RP2350 microcontroller development board",
+      "description": "The Raspberry Pi Pico 2 is a powerful microcontroller development board featuring the RP2350 chip, dual-core ARM Cortex-M33 and RISC-V processors, 520KB SRAM, and 4MB Flash. With 26 GPIO pins and support for MicroPython and C/C++, it is ideal for robotics, IoT, automation, and embedded electronics projects. Available in Nepal for students, makers, and developers.",
+      "seoTitle": "Raspberry Pi Pico 2 RP2350 Price in Nepal | Buy Online",
+      "seoDescription": "Buy Raspberry Pi Pico 2 RP2350 in Nepal at Rs. 1,999. Dual-core microcontroller with 520KB SRAM, 4MB Flash, 26 GPIO pins and ARM Cortex-M33 and RISC-V support. Ideal for robotics, IoT and embedded projects.",
+      "seoKeywords": [
+        "Raspberry Pi Pico 2 Nepal",
+        "Raspberry Pi Pico 2 price in Nepal",
+        "RP2350 development board Nepal",
+        "Pico 2 price Nepal",
+        "Raspberry Pi microcontroller Nepal",
+        "RP2350 board Nepal",
+        "MicroPython development board",
+        "Raspberry Pi Pico robotics projects",
+        "IoT development board Nepal",
+        "electronics components Nepal"
+      ],
+      "specs": [
+        {
+          "key": "Microcontroller",
+          "value": "Raspberry Pi RP2350"
+        },
+        {
+          "key": "Processor",
+          "value": "Dual-Core ARM Cortex-M33 / Hazard3 RISC-V"
+        },
+        {
+          "key": "Maximum Clock Speed",
+          "value": "150MHz"
+        },
+        {
+          "key": "SRAM",
+          "value": "520KB"
+        },
+        {
+          "key": "Flash Memory",
+          "value": "4MB"
+        },
+        {
+          "key": "GPIO Pins",
+          "value": "26 Multifunction GPIO"
+        },
+        {
+          "key": "Communication Interfaces",
+          "value": "UART, SPI, I2C, PWM and ADC"
+        },
+        {
+          "key": "USB Interface",
+          "value": "USB 1.1 with Device and Host Support"
+        },
+        {
+          "key": "Programming Support",
+          "value": "MicroPython, C/C++, Raspberry Pi Pico SDK"
+        },
+        {
+          "key": "Operating Voltage",
+          "value": "3.3V GPIO Logic"
+        },
+        {
+          "key": "Applications",
+          "value": "Robotics, IoT, Automation, Embedded Systems and STEM Education"
+        }
+      ],
+      "inStock": true
+    },
+    {
+      "sku": "ESP32-S3-SUPERMINI",
+      "slug": "esp32-s3-super-mini-development-board",
+      "name": "ESP32-S3 Super Mini Development Board",
+      "category": "Development Boards",
+      "price": 1799,
+      "image": "/products/esp32-s3-super-mini-development-board.png",
+      "images": [
+        "/products/esp32-s3-super-mini-development-board.png"
+      ],
+      "imageAlt": "ESP32-S3 Super Mini Wi-Fi and Bluetooth development board",
+      "description": "The ESP32-S3 Super Mini is a compact development board featuring a dual-core 240MHz processor, 4MB Flash, and 2MB PSRAM. With built-in Wi-Fi and Bluetooth LE, it is ideal for IoT, AI, robotics, voice assistants, and smart home automation projects. Supports Arduino IDE, ESP-IDF, and MicroPython.",
+      "seoTitle": "ESP32-S3 Super Mini Price in Nepal | WiFi Bluetooth Board",
+      "seoDescription": "Buy ESP32-S3 Super Mini in Nepal. Features 4MB Flash, 2MB PSRAM, dual-core 240MHz processor, Wi-Fi and Bluetooth LE. Ideal for IoT, AI, robotics and embedded projects.",
+      "seoKeywords": [
+        "ESP32-S3 Super Mini Nepal",
+        "ESP32-S3 price in Nepal",
+        "ESP32-S3 development board Nepal",
+        "ESP32-S3 4MB Flash 2MB PSRAM",
+        "ESP32 AI development board Nepal",
+        "ESP32 WiFi Bluetooth board",
+        "IoT development board Nepal",
+        "ESP32 robotics projects",
+        "electronics components Nepal"
+      ],
+      "specs": [
+        {
+          "key": "Microcontroller",
+          "value": "ESP32-S3FH4R2"
+        },
+        {
+          "key": "Processor",
+          "value": "Dual-Core Xtensa LX7"
+        },
+        {
+          "key": "Clock Speed",
+          "value": "Up to 240MHz"
+        },
+        {
+          "key": "Flash Memory",
+          "value": "4MB"
+        },
+        {
+          "key": "PSRAM",
+          "value": "2MB Quad SPI"
+        },
+        {
+          "key": "Internal SRAM",
+          "value": "512KB"
+        },
+        {
+          "key": "Wi-Fi",
+          "value": "2.4GHz 802.11 b/g/n"
+        },
+        {
+          "key": "Bluetooth",
+          "value": "Bluetooth 5 LE"
+        },
+        {
+          "key": "USB Interface",
+          "value": "USB Type-C"
+        },
+        {
+          "key": "GPIO Logic Voltage",
+          "value": "3.3V"
+        },
+        {
+          "key": "Programming Support",
+          "value": "Arduino IDE, ESP-IDF, MicroPython"
+        },
+        {
+          "key": "Applications",
+          "value": "IoT, AI, Voice Assistants, Robotics and Smart Home Automation"
+        }
+      ],
+      "inStock": true
     }
   ]
 }
