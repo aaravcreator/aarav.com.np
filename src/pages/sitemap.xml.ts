@@ -8,6 +8,7 @@ export function GET() {
   const paths = [
     '',
     'store.html',
+    'return-policy.html',
     ...catalog.products.map((product) => `products/${product.slug}.html`)
   ];
   const urls = paths

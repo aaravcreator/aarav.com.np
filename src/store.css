@@ -315,6 +315,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .footer-contact { display: flex; flex-direction: column; gap: 5px; margin: 0; color: inherit; font-size: 13px; font-style: normal; line-height: 1.4; }
 .footer-contact a { color: #cbd7e6; font-size: 15px; font-weight: 600; }
 .footer-contact a:hover { color: var(--accent); }
+.footer-policy-link { color: #ffad75; font: 11px var(--mono); }
+.footer-policy-link:hover { color: var(--blue); }
 .site-footer > a:last-child { color: var(--accent); font: 9px var(--mono); }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
@@ -789,4 +791,31 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .main-nav a { font-size: 11px; }
   .brand-name { font-size: 12px; }
   .brand-sub { font-size: 9px; }
+}
+
+.policy-page { max-width: 1120px; padding: 32px 6% 100px; margin: 0 auto; }
+.policy-breadcrumbs { display: flex; gap: 10px; color: #91a5bd; font: 11px var(--mono); }
+.policy-breadcrumbs a { color: #ffad75; }
+.policy-heading { max-width: 790px; padding: 72px 0 46px; }
+.policy-heading h1 { margin: 18px 0; font: 800 clamp(42px, 6vw, 68px)/1.05 var(--display); letter-spacing: -.06em; }
+.policy-heading h1 span { color: transparent; background: linear-gradient(105deg, var(--accent), #ffb364 52%, var(--blue)); background-clip: text; -webkit-background-clip: text; }
+.policy-intro { max-width: 680px; margin: 0; color: #b4c3d6; font-size: 19px; line-height: 1.75; }
+.policy-content { max-width: 860px; }
+.policy-section { display: grid; grid-template-columns: minmax(190px, .7fr) minmax(0, 1.3fr); gap: 36px; padding: 28px 0; border-top: 1px solid #6784a52b; }
+.policy-section h2 { margin: 0; color: #eaf2fc; font: 700 21px/1.35 var(--display); }
+.policy-section p, .policy-section li { color: #b0bfd1; font-size: 15px; line-height: 1.8; }
+.policy-section p { margin: 0 0 14px; }
+.policy-section p:last-child { margin-bottom: 0; }
+.policy-section ul { display: grid; gap: 7px; margin: 0 0 14px; padding-left: 22px; }
+.policy-section li::marker { color: var(--accent); }
+.policy-section strong { color: #f0f5fc; }
+.policy-contact-links { display: flex; flex-wrap: wrap; gap: 12px 24px; }
+.policy-contact-links a { color: #ffad75; font-weight: 600; }
+.policy-contact-links a:hover { color: var(--blue); }
+@media (max-width: 700px) {
+  .policy-page { padding: 24px 6% 70px; }
+  .policy-heading { padding: 55px 0 35px; }
+  .policy-intro { font-size: 17px; }
+  .policy-section { grid-template-columns: 1fr; gap: 12px; padding: 23px 0; }
+  .policy-section h2 { font-size: 20px; }
 }
