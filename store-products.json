@@ -146,7 +146,7 @@
       ],
       "imageAlt": "MAX98357A I2S digital audio amplifier module",
       "description": "The MAX98357A I2S Audio Amplifier Module is a compact digital audio amplifier designed for high-quality audio output in embedded electronics and IoT projects. It combines a digital-to-analog converter (DAC) and Class-D audio amplifier, allowing microcontrollers such as ESP32, ESP32-S3 and Raspberry Pi to drive speakers directly through an I2S digital audio interface. Supports mono audio output and is ideal for voice assistants, smart speakers, AI-powered devices, robotics, and audio playback projects. A great choice for students, makers, and embedded system developers in Nepal.",
-      "seoTitle": "MAX98357A I2S Audio Amplifier Price in Nepal | Buy Online",
+      "seoTitle": "Buy MAX98357A I2S Audio Amplifier at best price in Nepal | Buy Online",
       "seoDescription": "Buy MAX98357A I2S audio amplifier module in Nepal. Digital Class-D amplifier with I2S interface for ESP32, Raspberry Pi, smart speakers, voice assistants and IoT audio projects.",
       "seoKeywords": [
         "max98357A, Xiaozhi bot, i2s audio amplifier in nepal"
@@ -391,7 +391,7 @@
       ],
       "imageAlt": "Raspberry Pi Pico 2 RP2350 microcontroller development board",
       "description": "The Raspberry Pi Pico 2 is a powerful microcontroller development board featuring the RP2350 chip, dual-core ARM Cortex-M33 and RISC-V processors, 520KB SRAM, and 4MB Flash. With 26 GPIO pins and support for MicroPython and C/C++, it is ideal for robotics, IoT, automation, and embedded electronics projects. Available in Nepal for students, makers, and developers.",
-      "seoTitle": "Raspberry Pi Pico 2 RP2350 Price in Nepal | Buy Online",
+      "seoTitle": "Buy Raspberry Pi Pico 2 RP2350 at best price in Nepal | Buy Online Aarav Components",
       "seoDescription": "Buy Raspberry Pi Pico 2 RP2350 in Nepal at Rs. 1,999. Dual-core microcontroller with 520KB SRAM, 4MB Flash, 26 GPIO pins and ARM Cortex-M33 and RISC-V support. Ideal for robotics, IoT and embedded projects.",
       "seoKeywords": [
         "Raspberry Pi Pico 2 Nepal",
@@ -526,6 +526,139 @@
         {
           "key": "Applications",
           "value": "IoT, AI, Voice Assistants, Robotics and Smart Home Automation"
+        }
+      ],
+      "inStock": true
+    },
+    {
+      "sku": "INMP441-MS3625-I2S",
+      "slug": "inmp441-i2s-mems-microphone-module-compatible",
+      "name": "INMP441 I2S MEMS Microphone Module (Compatible)",
+      "category": "Sensors",
+      "price": 449,
+      "image": "/products/inmp441-i2s-mems-microphone-module-compatible.webp",
+      "images": [
+        "/products/inmp441-i2s-mems-microphone-module-compatible.webp"
+      ],
+      "imageAlt": "Buy INMP441 I2S digital MEMS microphone module",
+      "description": "The INMP441 is a high-performance, low-power omnidirectional MEMS microphone with a digital I2S interface. It delivers high-quality audio output without requiring an external ADC, making it ideal for voice recognition, speech processing, voice assistants like Xiaozhi Chatbot , llm powered chatbots, and ESP32-based audio projects.",
+      "seoTitle": "Buy INMP441 I2S MEMS Microphone Module at best price in Nepal| Aarav Components",
+      "seoDescription": "Buy INMP441 I2S MEMS Microphone in Nepal at best price Rs.449. Digital omnidirectional microphone with I2S output, ideal for ESP32, Raspberry Pi, voice recognition, and AI voice assistant projects.",
+      "seoKeywords": [
+        "INMP441 microphone",
+        "INMP441 I2S MEMS microphone",
+        "I2S microphone module Nepal",
+        "MEMS microphone",
+        "digital microphone module",
+        "Xiaozhi bot",
+        "Raspberry Pi microphone"
+      ],
+      "specs": [
+        {
+          "key": "Microphone Type",
+          "value": "MEMS Omnidirectional"
+        },
+        {
+          "key": "Microphone Chip",
+          "value": "INMP441 Compatible - MS3625"
+        },
+        {
+          "key": "Interface",
+          "value": "I2S Digital Audio"
+        },
+        {
+          "key": "Working Voltage",
+          "value": "1.8V - 3.3V"
+        },
+        {
+          "key": "Sensitivity",
+          "value": "-26 dBFS"
+        },
+        {
+          "key": "Signal-to-Noise Ratio (SNR)",
+          "value": "61 dBA"
+        },
+        {
+          "key": "Frequency Response",
+          "value": "60 Hz - 15 kHz"
+        },
+        {
+          "key": "Directivity",
+          "value": "Omnidirectional"
+        },
+        {
+          "key": "Output",
+          "value": "24-bit I2S Data"
+        },
+        {
+          "key": "Compatibility",
+          "value": "ESP32, ESP32-S3, Raspberry Pi and other I2S-compatible microcontrollers"
+        }
+      ],
+      "inStock": true
+    },
+    {
+      "sku": "OLED-096-12864",
+      "slug": "0-96-inch-oled-display-module-128x64",
+      "name": "0.96 Inch OLED Display Module (128x64)",
+      "category": "Displays",
+      "price": 599,
+      "image": "/products/0-96-inch-oled-display-module-128x64.jpg",
+      "images": [
+        "/products/0-96-inch-oled-display-module-128x64.jpg"
+      ],
+      "imageAlt": "0.96 inch 128x64 OLED display module for Arduino and ESP32",
+      "description": "The 0.96-inch OLED Display Module is a compact, high-contrast display suitable for microcontroller and embedded electronics projects. Featuring a 128x64 pixel resolution, it can display text, numbers, icons, graphics, and sensor readings with sharp visibility. Its compact size and low power consumption make it ideal for Arduino, ESP8266, ESP32, and Raspberry Pi Pico projects.",
+      "seoTitle": "Buy 0.96 Inch OLED Display at Best Price in Nepal | Aarav Components",
+      "seoDescription": "Buy 0.96 inch 128x64 OLED Display in Nepal at the best price Rs.599. Perfect for Arduino, ESP32, ESP8266 and Raspberry Pi Pico projects. Order online from Aarav Components.",
+      "seoKeywords": [
+        "0.96 inch OLED display price Nepal",
+        "buy OLED display in Nepal",
+        "128x64 OLED display",
+        "OLED display module Nepal",
+        "SSD1306 OLED display",
+        "Arduino OLED display",
+        "ESP32 OLED display",
+        "I2C OLED display",
+        "Raspberry Pi Pico display",
+        "electronics components Nepal"
+      ],
+      "specs": [
+        {
+          "key": "Display Size",
+          "value": "0.96 Inch"
+        },
+        {
+          "key": "Resolution",
+          "value": "128 x 64 Pixels"
+        },
+        {
+          "key": "Display Type",
+          "value": "OLED"
+        },
+        {
+          "key": "Driver IC",
+          "value": "SSD1306 (verify module)"
+        },
+        {
+          "key": "Interface",
+          "value": "I2C (verify module)"
+        },
+        {
+          "key": "Operating Voltage",
+          "value": "3.3V - 5V (module dependent)"
+        },
+        {
+          "key": "Display Color",
+          "value": "Blue / White (variant dependent)"
+        },
+        {
+          "key": "Compatibility",
+          "value": "Arduino, ESP8266, ESP32, Raspberry Pi Pico"
+        },
+        {
+          "key": "Application",
+          "value": "Sensor Monitoring, IoT Projects, Embedded Systems and DIY Electronics"
         }
       ],
       "inStock": true

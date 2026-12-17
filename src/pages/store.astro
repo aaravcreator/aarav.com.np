@@ -2,9 +2,14 @@
 import '../store.css';
 import WhatsAppFloat from '../components/WhatsAppFloat.astro';
 import catalog from '../../store-products.json';
+import blogData from '../../blog-posts.json';
 
 const products = catalog.products;
 const categories = [...new Set(products.map((product) => product.category))];
+const featuredBlogs = blogData.blogs
+  .filter((blog) => blog.isPublished)
+  .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
+  .slice(0, 3);
 const siteUrl = 'https://aarav.com.np';
 const description = 'Shop robotics, IoT, home automation and electronics components in Nepal. Browse the catalog and order directly through WhatsApp.';
 const storeSchema = {
@@ -52,6 +57,7 @@ const storeSchema = {
     <nav class="main-nav" aria-label="Main navigation">
       <a href="#catalog">Shop</a>
       <a href="#categories">Categories</a>
+      <a href="/blog.html">Blog</a>
       <a href="/">About</a>
     </nav>
     <a class="header-cta" href="https://wa.me/9779868250580" target="_blank" rel="noopener noreferrer">
@@ -186,6 +192,38 @@ const storeSchema = {
       <p class="catalog-message" id="catalog-message" role="status"></p>
     </section>
 
+    <section class="blog-preview-section" aria-labelledby="blog-preview-title">
+      <div class="blog-preview-heading">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> NOTES FROM THE WORKBENCH</p>
+          <h2 id="blog-preview-title">Ideas for your <span>next build.</span></h2>
+        </div>
+        <a class="blog-view-all" href="/blog.html">Visit the blog <span aria-hidden="true">↗</span></a>
+      </div>
+      {featuredBlogs.length ? (
+        <div class="blog-preview-grid">
+          {featuredBlogs.map((blog) => (
+            <article class="blog-preview-card">
+              <a class="blog-preview-image" href={`/blog/${blog.slug}.html`} aria-label={`Read ${blog.title}`}>
+                {blog.coverImage ? (
+                  <img src={blog.coverImage} alt={blog.imageAlt || blog.title} loading="lazy">
+                ) : (
+                  <span class="blog-image-placeholder" aria-hidden="true">A<span>+</span></span>
+                )}
+              </a>
+              <div class="blog-preview-copy">
+                <time datetime={blog.publishedAt}>{new Date(`${blog.publishedAt}T00:00:00Z`).toLocaleDateString('en-NP', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time>
+                <h3><a href={`/blog/${blog.slug}.html`}>{blog.title}</a></h3>
+                <p>{blog.excerpt}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <p class="blog-preview-empty">New project guides and maker stories are coming soon.</p>
+      )}
+    </section>
+
     <section class="whatsapp-banner">
       <div class="banner-mark" aria-hidden="true">↗</div>
       <div>
@@ -209,6 +247,7 @@ const storeSchema = {
       <a href="tel:+9779868250580">+977-9868250580</a>
       <span>Address: Kharitar, Nagarjun-4, Kathmandu</span>
     </address>
+    <a class="footer-blog-link" href="/blog.html">Blog</a>
     <a class="footer-policy-link" href="/return-policy.html">Return policy</a>
     <a href="/">← Back to portfolio</a>
   </footer>

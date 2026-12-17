@@ -1,4 +1,5 @@
 import catalog from '../../store-products.json';
+import blogData from '../../blog-posts.json';
 
 const siteUrl = 'https://aarav.com.np';
 
@@ -9,6 +10,10 @@ export function GET() {
     '',
     'store.html',
     'return-policy.html',
+    'blog.html',
+    ...blogData.blogs
+      .filter((blog) => blog.isPublished)
+      .map((blog) => `blog/${blog.slug}.html`),
     ...catalog.products.map((product) => `products/${product.slug}.html`)
   ];
   const urls = paths

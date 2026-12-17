@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <title>Product dashboard — Aarav Components</title>
+  <title>Store dashboard — Aarav Components</title>
   <style>
     :root {
       color-scheme: dark;
@@ -58,6 +58,10 @@
     .local-badge::before { width: 7px; height: 7px; border-radius: 50%; background: #64c8a4; content: ""; box-shadow: 0 0 12px #64c8a480; }
     .site-link { color: #b5c7dc; font-size: 12px; }
     .site-link:hover { color: var(--blue); }
+    .dashboard-tabs { display: flex; gap: 8px; padding: 6px; margin: -20px 0 30px; border: 1px solid #6f94bb2e; border-radius: 999px; background: #0a1627b8; width: fit-content; }
+    .dashboard-tab { min-height: 38px; padding: 0 18px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font-size: 12px; font-weight: 650; }
+    .dashboard-tab[aria-selected="true"] { background: linear-gradient(105deg, #ff873b, #ffa552); color: #172235; }
+    [data-dashboard-panel][hidden] { display: none !important; }
     .intro { margin-bottom: 31px; }
     .eyebrow { margin: 0 0 12px; color: var(--orange); font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
     h1 { margin: 0; font-size: clamp(32px, 5vw, 52px); letter-spacing: -.055em; line-height: 1.05; }
@@ -208,6 +212,41 @@
     .catalog-action-button.delete:hover { border-color: #ff9a8780; color: #ff9a87; }
     .catalog-action-button:disabled { cursor: wait; opacity: .6; }
     .empty-state { padding: 26px 8px; color: var(--quiet); font-size: 12px; line-height: 1.6; }
+    .blog-list { max-height: 690px; overflow: auto; padding: 7px 18px 18px; }
+    .blog-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; padding: 14px 5px; border-bottom: 1px solid #7092b51c; }
+    .blog-row:last-child { border-bottom: 0; }
+    .blog-info { min-width: 0; }
+    .blog-info strong { display: block; overflow: hidden; color: #e6eef7; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+    .blog-info span { display: block; margin-top: 5px; color: var(--quiet); font-size: 10px; }
+    .blog-status { align-self: start; padding: 4px 8px; border: 1px solid #6c8bac55; border-radius: 999px; color: var(--muted); font-size: 9px; text-transform: uppercase; }
+    .blog-status.published { border-color: #64c8a455; color: #81d8b7; }
+    .blog-actions { display: flex; grid-column: 1 / -1; justify-content: flex-end; gap: 7px; }
+    .editor-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 9px; border: 1px solid #6c8bac3d; border-bottom: 0; border-radius: 12px 12px 0 0; background: #0a1627b8; }
+    .editor-toolbar button, .editor-toolbar select { min-height: 32px; padding: 0 9px; border: 1px solid #6c8bac55; border-radius: 8px; background: #12233a; color: #d3e2f2; font-size: 11px; }
+    .editor-toolbar button:hover, .editor-toolbar select:focus { border-color: #58aaffad; color: var(--blue); }
+    .editor-language-label { color: var(--quiet); font-size: 10px; }
+    .editor-mode-tabs { display: flex; gap: 4px; padding: 6px 8px; border: 1px solid #6c8bac3d; border-bottom: 0; background: #0d192a; }
+    .editor-mode-tab { min-height: 30px; padding: 0 11px; border: 0; border-radius: 7px; background: transparent; color: var(--muted); font-size: 11px; }
+    .editor-mode-tab[aria-selected="true"] { background: #58aaff20; color: #9dcaff; }
+    .editor-pane[hidden] { display: none !important; }
+    .rich-editor, .markdown-source, .editor-preview { width: 100%; min-height: 280px; max-height: 560px; overflow: auto; padding: 15px; border: 1px solid #6c8bac3d; border-radius: 0 0 12px 12px; outline: none; background: #0a1627b8; color: var(--text); font-size: 13px; line-height: 1.7; }
+    .rich-editor { overflow-wrap: anywhere; }
+    .rich-editor:focus, .markdown-source:focus { border-color: #58aaffad; box-shadow: 0 0 0 3px #58aaff1b; }
+    .rich-editor:empty::before { color: #70849e; content: attr(data-placeholder); pointer-events: none; }
+    .rich-editor h2, .editor-preview h2, .editor-preview h3 { margin: 18px 0 9px; color: #eff5fc; }
+    .rich-editor p, .editor-preview p { margin: 0 0 14px; }
+    .rich-editor p:last-child, .editor-preview p:last-child { margin-bottom: 0; }
+    .rich-editor blockquote, .editor-preview blockquote { margin: 14px 0; padding: 5px 13px; border-left: 3px solid var(--orange); color: #b7c8dc; }
+    .rich-editor pre, .editor-preview pre { overflow: auto; padding: 13px; border: 1px solid #6c8bac3d; border-radius: 10px; background: #07101d; color: #d9e6f4; font: 12px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .rich-editor img, .editor-preview img { display: block; max-width: 100%; height: auto; margin: 10px 0; border: 1px solid #6c8bac55; border-radius: 10px; }
+    .rich-editor code, .editor-preview code { padding: 2px 5px; border-radius: 5px; background: #58aaff18; color: #a9d2ff; font: .92em ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .rich-editor pre code, .editor-preview pre code { padding: 0; background: transparent; color: inherit; }
+    .editor-preview ul, .editor-preview ol { padding-left: 24px; }
+    .editor-preview a { color: #ffad75; text-decoration: underline; }
+    .editor-footer { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-top: 7px; }
+    .editor-footer code { color: #dce8f5; font: 10px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .editor-count { flex: 0 0 auto; color: var(--quiet); font-size: 10px; }
+    .editor-count.over-limit { color: #ff9a87; }
     .footer-note { margin: 20px 3px 0; color: var(--quiet); font-size: 10px; line-height: 1.6; }
     @media (max-width: 940px) { .workspace { grid-template-columns: 1fr; } .product-list { max-height: 430px; } }
     @media (max-width: 560px) {
@@ -223,6 +262,7 @@
       .json-tools { padding: 16px 18px 19px; }
       .submit-row { align-items: flex-start; flex-direction: column; }
       .product-list { padding-right: 11px; padding-left: 11px; }
+      .blog-list { padding-right: 11px; padding-left: 11px; }
       .product-row { grid-template-columns: 46px minmax(0, 1fr) auto; gap: 8px; }
       .product-thumb { width: 46px; height: 46px; }
     }
@@ -233,7 +273,7 @@
     <header class="topbar">
       <a class="brand" href="/" aria-label="Product dashboard home">
         <span class="brand-mark">A<span>+</span></span>
-        <span class="brand-copy">AARAV<small>PRODUCT DASHBOARD</small></span>
+        <span class="brand-copy">AARAV<small>STORE DASHBOARD</small></span>
       </a>
       <div class="topbar-actions">
         <span class="local-badge">Local only</span>
@@ -241,6 +281,12 @@
       </div>
     </header>
 
+    <nav class="dashboard-tabs" role="tablist" aria-label="Dashboard sections">
+      <button class="dashboard-tab" id="products-tab" type="button" role="tab" aria-selected="true" aria-controls="products-panel">Products</button>
+      <button class="dashboard-tab" id="blogs-tab" type="button" role="tab" aria-selected="false" aria-controls="blogs-panel">Blogs</button>
+    </nav>
+
+    <section id="products-panel" data-dashboard-panel="products" role="tabpanel" aria-labelledby="products-tab">
     <section class="intro">
       <p class="eyebrow">CATALOG MANAGEMENT / LOCAL MODE</p>
       <h1>Products, <span>organized.</span></h1>
@@ -374,8 +420,136 @@
     </div>
 
     <p class="footer-note">For a live preview, run <code>npm run dev</code> in another terminal. Dashboard changes update source files only; run <code>npm run build</code> to regenerate the static store before publishing.</p>
+    </section>
+
+    <section id="blogs-panel" data-dashboard-panel="blogs" role="tabpanel" aria-labelledby="blogs-tab" hidden>
+      <div class="intro">
+        <p class="eyebrow">PUBLISHING / LOCAL MODE</p>
+        <h1>Stories, <span>shared.</span></h1>
+        <p class="intro-copy">Write, edit, and publish articles for the store. Posts are generated as static pages when you run the Astro build.</p>
+      </div>
+
+      <div class="stats" aria-live="polite">
+        <div class="stat"><strong id="blog-count">—</strong><span>Blog posts</span></div>
+        <div class="stat"><strong id="published-blog-count">—</strong><span>Published</span></div>
+      </div>
+
+      <div class="workspace">
+        <section class="panel">
+          <div class="panel-heading">
+            <h2 id="blog-form-heading">Add a blog post</h2>
+            <p>Write visually, edit Markdown directly, and preview before publishing. Drafts stay off the public site.</p>
+          </div>
+          <form id="blog-form">
+            <div class="form-grid">
+              <div class="field full">
+                <label for="blog-title">Title</label>
+                <input id="blog-title" name="title" type="text" maxlength="120" placeholder="A practical guide to getting started with ESP32" required>
+              </div>
+              <div class="field full">
+                <label for="blog-excerpt">Summary</label>
+                <textarea id="blog-excerpt" name="excerpt" maxlength="400" placeholder="A short introduction shown on the blog listing and in search previews." required></textarea>
+              </div>
+              <div class="field full">
+                <span class="field-label">Article content</span>
+                <div class="editor-toolbar" id="blog-editor-toolbar" role="toolbar" aria-label="Article formatting">
+                  <button type="button" data-editor-command="bold" aria-label="Bold" title="Bold"><strong>B</strong></button>
+                  <button type="button" data-editor-command="italic" aria-label="Italic" title="Italic"><em>I</em></button>
+                  <button type="button" data-editor-command="formatBlock" data-editor-value="h2" aria-label="Heading" title="Heading">H2</button>
+                  <button type="button" data-editor-command="formatBlock" data-editor-value="blockquote" aria-label="Block quote" title="Block quote">❞</button>
+                  <button type="button" data-editor-command="insertUnorderedList" aria-label="Bulleted list" title="Bulleted list">• List</button>
+                  <button type="button" data-editor-command="insertOrderedList" aria-label="Numbered list" title="Numbered list">1. List</button>
+                  <button type="button" data-editor-command="inline-code" aria-label="Inline code" title="Inline code">&lt;/&gt;</button>
+                  <label class="editor-language-label" for="blog-code-language">Code language</label>
+                  <select id="blog-code-language" aria-label="Code block language">
+                    <option value="">Plain text</option>
+                    <option value="bash">Bash</option>
+                    <option value="c">C</option>
+                    <option value="cpp">C++</option>
+                    <option value="css">CSS</option>
+                    <option value="html">HTML</option>
+                    <option value="javascript">JavaScript</option>
+                    <option value="json">JSON</option>
+                    <option value="python">Python</option>
+                    <option value="sql">SQL</option>
+                    <option value="typescript">TypeScript</option>
+                  </select>
+                  <button type="button" data-editor-command="code-block" aria-label="Insert code block" title="Insert code block">{ }</button>
+                  <button type="button" data-editor-command="link" aria-label="Insert link" title="Insert link">Link</button>
+                  <button type="button" data-editor-command="image" aria-label="Insert image" title="Insert image">Image</button>
+                </div>
+                <div class="editor-mode-tabs" role="tablist" aria-label="Article editor mode">
+                  <button type="button" class="editor-mode-tab" data-editor-mode="write" role="tab" aria-selected="true">Write</button>
+                  <button type="button" class="editor-mode-tab" data-editor-mode="markdown" role="tab" aria-selected="false">Markdown</button>
+                  <button type="button" class="editor-mode-tab" data-editor-mode="preview" role="tab" aria-selected="false">Preview</button>
+                </div>
+                <div id="blog-rich-editor" class="rich-editor editor-pane" contenteditable="true" role="textbox" aria-label="Article rich text" aria-multiline="true" data-placeholder="Write your article here..."></div>
+                <textarea id="blog-markdown-source" class="markdown-source editor-pane" spellcheck="false" aria-label="Article Markdown source" maxlength="30000" hidden></textarea>
+                <div id="blog-editor-preview" class="editor-preview editor-pane" aria-label="Article preview" hidden></div>
+                <textarea id="blog-content" name="content" maxlength="30000" hidden aria-hidden="true"></textarea>
+                <div class="editor-footer">
+                  <span class="field-hint">Format with the toolbar or write Markdown. Use fenced blocks like <code>```js</code> for code; raw HTML is disabled.</span>
+                  <output id="blog-content-count" class="editor-count" aria-live="polite">0 / 30,000</output>
+                </div>
+              </div>
+              <div class="field">
+                <label for="blog-author">Author</label>
+                <input id="blog-author" name="author" type="text" maxlength="80" placeholder="Aarav Components">
+              </div>
+              <div class="field">
+                <label for="blog-published-at">Publication date</label>
+                <input id="blog-published-at" name="publishedAt" type="date" required>
+              </div>
+              <div class="field full">
+                <label for="blog-tags">Tags <span class="field-hint">(optional, comma-separated)</span></label>
+                <input id="blog-tags" name="tags" type="text" maxlength="500" placeholder="Robotics, Beginner guide, ESP32">
+              </div>
+              <div class="field full">
+                <label for="blog-cover-image">Cover image URL <span class="field-hint">(optional, HTTPS)</span></label>
+                <input id="blog-cover-image" name="coverImage" type="text" maxlength="2048" placeholder="https://example.com/image.jpg">
+              </div>
+              <div class="field full">
+                <label for="blog-image-alt">Cover image description (alt text)</label>
+                <input id="blog-image-alt" name="imageAlt" type="text" maxlength="160" placeholder="Describe the cover image">
+              </div>
+              <div class="field full">
+                <label for="blog-seo-title">SEO title <span class="field-hint">(optional, up to 100 characters)</span></label>
+                <input id="blog-seo-title" name="seoTitle" type="text" maxlength="100" placeholder="Article title | Aarav Components">
+              </div>
+              <div class="field full">
+                <label for="blog-seo-description">SEO description <span class="field-hint">(optional, up to 300 characters)</span></label>
+                <textarea id="blog-seo-description" name="seoDescription" maxlength="300" placeholder="A short description for search results"></textarea>
+              </div>
+              <div class="field full">
+                <label class="stock-toggle" for="blog-is-published">
+                  <input id="blog-is-published" name="isPublished" type="checkbox">
+                  Publish this post
+                </label>
+              </div>
+            </div>
+            <div class="submit-row">
+              <button class="submit-button" id="blog-submit-button" type="submit">Save blog post</button>
+              <button class="catalog-action-button" id="blog-cancel-button" type="button" hidden>Cancel edit</button>
+              <p class="form-status" id="blog-form-status" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+        </section>
+
+        <aside class="panel">
+          <div class="panel-heading">
+            <h2>Blog posts</h2>
+            <p>Manage drafts and published posts saved in blog-posts.json.</p>
+          </div>
+          <div class="blog-list" id="blog-list" aria-live="polite">
+            <p class="empty-state">Loading blog posts…</p>
+          </div>
+        </aside>
+      </div>
+      <p class="footer-note">After publishing or editing a post, run <code>npm run build</code> to regenerate the public blog pages.</p>
+    </section>
   </main>
 
+  <script src="/dashboard-assets/markdown-it.umd.min.js"></script>
   <script>
     const form = document.getElementById('product-form');
     const statusMessage = document.getElementById('form-status');
@@ -864,6 +1038,466 @@
     loadCatalog().catch((error) => {
       document.getElementById('product-list').innerHTML = '';
       setStatus(error.message || 'Could not load the catalog. Check the dashboard terminal.', 'error');
+    });
+  </script>
+  <script>
+    const productsTab = document.getElementById('products-tab');
+    const blogsTab = document.getElementById('blogs-tab');
+    const blogForm = document.getElementById('blog-form');
+    const blogSubmitButton = document.getElementById('blog-submit-button');
+    const blogFormHeading = document.getElementById('blog-form-heading');
+    const blogCancelButton = document.getElementById('blog-cancel-button');
+    const blogFormStatus = document.getElementById('blog-form-status');
+    const blogList = document.getElementById('blog-list');
+    const markdownRenderer = window.markdownit({ html: false, linkify: true });
+    const richEditor = document.getElementById('blog-rich-editor');
+    const markdownSource = document.getElementById('blog-markdown-source');
+    const articleContent = document.getElementById('blog-content');
+    const editorPreview = document.getElementById('blog-editor-preview');
+    const editorToolbar = document.getElementById('blog-editor-toolbar');
+    const contentCount = document.getElementById('blog-content-count');
+    let blogPosts = [];
+    let editingBlogSlug = '';
+
+    function escapeMarkdownText(value) {
+      return value
+        .replace(/([\\`*_{}\[\]()!#>~|])/g, '\\$1')
+        .replace(/(^|\n)([ \t]*)([-+])(?=[ \t])/g, '$1$2\\$3')
+        .replace(/(^|\n)([ \t]*)(\d+)\.(?=[ \t])/g, '$1$2$3\\.');
+    }
+
+    function serializeInline(node) {
+      if (node.nodeType === Node.TEXT_NODE) return escapeMarkdownText(node.nodeValue || '');
+      if (node.nodeType !== Node.ELEMENT_NODE) return '';
+
+      const tag = node.tagName.toLowerCase();
+      if (tag === 'br') return '  \n';
+      if (tag === 'img') {
+        const src = (node.getAttribute('src') || '').replace(/[()\\]/g, '\\$&');
+        const alt = escapeMarkdownText(node.getAttribute('alt') || '');
+        return src ? `![${alt}](${src})` : '';
+      }
+      const content = [...node.childNodes].map(serializeInline).join('');
+      if (tag === 'strong' || tag === 'b') return `**${content}**`;
+      if (tag === 'em' || tag === 'i') return `*${content}*`;
+      if (tag === 'del' || tag === 's' || tag === 'strike') return `~~${content}~~`;
+      if (tag === 'code') {
+        const code = (node.textContent || '').replace(/\u200b/g, '');
+        const longestTicks = Math.max(0, ...[...code.matchAll(/`+/g)].map((match) => match[0].length));
+        const fence = '`'.repeat(longestTicks + 1);
+        const padding = code.startsWith('`') || code.endsWith('`') ? ' ' : '';
+        return `${fence}${padding}${code}${padding}${fence}`;
+      }
+      if (tag === 'a') {
+        const href = (node.getAttribute('href') || '').replace(/[()]/g, '\\$&');
+        return href ? `[${content}](${href})` : content;
+      }
+      return content;
+    }
+
+    function serializeList(list, depth = 0) {
+      const ordered = list.tagName.toLowerCase() === 'ol';
+      return [...list.children].filter((item) => item.tagName.toLowerCase() === 'li').map((item, index) => {
+        const content = [];
+        const nestedLists = [];
+        for (const child of item.childNodes) {
+          if (child.nodeType === Node.ELEMENT_NODE && ['ol', 'ul'].includes(child.tagName.toLowerCase())) {
+            nestedLists.push(child);
+          } else {
+            const value = serializeInline(child).trim();
+            if (value) content.push(value);
+          }
+        }
+        const marker = ordered ? `${index + 1}.` : '-';
+        const line = `${'  '.repeat(depth)}${marker} ${content.join(' ')}\n`;
+        return line + nestedLists.map((nested) => serializeList(nested, depth + 1)).join('');
+      }).join('');
+    }
+
+    function serializeBlock(node) {
+      if (node.nodeType === Node.TEXT_NODE) return escapeMarkdownText(node.nodeValue || '');
+      if (node.nodeType !== Node.ELEMENT_NODE) return '';
+
+      const tag = node.tagName.toLowerCase();
+      if (tag === 'pre') {
+        const codeElement = node.querySelector('code') || node;
+        const code = (codeElement.textContent || '').replace(/\u200b/g, '').replace(/\n+$/, '');
+        const language = codeElement.className.match(/(?:^|\s)language-([a-z0-9_+-]+)/i)?.[1] || '';
+        const longestTicks = Math.max(0, ...[...code.matchAll(/`+/g)].map((match) => match[0].length));
+        const fence = '`'.repeat(Math.max(3, longestTicks + 1));
+        return `${fence}${language}\n${code}\n${fence}\n\n`;
+      }
+      if (tag === 'ul' || tag === 'ol') return `${serializeList(node)}\n`;
+      if (tag === 'blockquote') {
+        const quote = [...node.childNodes].map(serializeBlock).join('').trim();
+        return quote ? `${quote.split('\n').map((line) => `> ${line}`).join('\n')}\n\n` : '';
+      }
+      if (tag === 'hr') return '---\n\n';
+      if (/^h[1-6]$/.test(tag)) {
+        return `${'#'.repeat(Number(tag[1]))} ${serializeInline(node).trim()}\n\n`;
+      }
+      if (tag === 'p') return `${serializeInline(node).trim()}\n\n`;
+      if (tag === 'div' && [...node.children].some((child) => ['div', 'p', 'ul', 'ol', 'pre', 'blockquote'].includes(child.tagName.toLowerCase()))) {
+        return [...node.childNodes].map(serializeBlock).join('');
+      }
+      if (tag === 'div') return `${serializeInline(node).trim()}\n\n`;
+      return serializeInline(node);
+    }
+
+    function serializeRichEditor() {
+      return [...richEditor.childNodes]
+        .map(serializeBlock)
+        .join('')
+        .replace(/\n{3,}/g, '\n\n')
+        .trim();
+    }
+
+    function updateContentCount() {
+      const length = articleContent.value.length;
+      contentCount.textContent = `${length.toLocaleString()} / 30,000`;
+      contentCount.classList.toggle('over-limit', length > 30000);
+    }
+
+    function setEditorMode(mode, syncCurrent = true) {
+      const currentMode = document.querySelector('.editor-mode-tab[aria-selected="true"]')?.dataset.editorMode;
+      if (syncCurrent && currentMode === 'write') articleContent.value = serializeRichEditor();
+      if (syncCurrent && currentMode === 'markdown') articleContent.value = markdownSource.value;
+
+      if (mode === 'markdown') markdownSource.value = articleContent.value;
+      if (mode === 'preview') editorPreview.innerHTML = markdownRenderer.render(articleContent.value);
+      if (mode === 'write') richEditor.innerHTML = articleContent.value ? markdownRenderer.render(articleContent.value) : '';
+
+      for (const tab of document.querySelectorAll('.editor-mode-tab')) {
+        tab.setAttribute('aria-selected', String(tab.dataset.editorMode === mode));
+      }
+      richEditor.hidden = mode !== 'write';
+      markdownSource.hidden = mode !== 'markdown';
+      editorPreview.hidden = mode !== 'preview';
+      editorToolbar.hidden = mode !== 'write';
+      updateContentCount();
+    }
+
+    function syncArticleContent() {
+      const currentMode = document.querySelector('.editor-mode-tab[aria-selected="true"]')?.dataset.editorMode;
+      if (currentMode === 'write') articleContent.value = serializeRichEditor();
+      if (currentMode === 'markdown') articleContent.value = markdownSource.value;
+      updateContentCount();
+      return articleContent.value;
+    }
+
+    function setArticleContent(markdown) {
+      articleContent.value = markdown || '';
+      setEditorMode('write', false);
+    }
+
+    richEditor.addEventListener('input', () => {
+      articleContent.value = serializeRichEditor();
+      updateContentCount();
+    });
+    markdownSource.addEventListener('input', () => {
+      articleContent.value = markdownSource.value;
+      updateContentCount();
+    });
+    document.querySelectorAll('.editor-mode-tab').forEach((tab) => {
+      tab.addEventListener('click', () => setEditorMode(tab.dataset.editorMode));
+    });
+
+    function replaceEditorSelection(node, caretNode = node, selectCaretText = false) {
+      richEditor.focus();
+      const selection = window.getSelection();
+      let range = selection?.rangeCount ? selection.getRangeAt(0) : null;
+      if (!range || !richEditor.contains(range.commonAncestorContainer)) {
+        range = document.createRange();
+        range.selectNodeContents(richEditor);
+        range.collapse(false);
+      }
+      range.deleteContents();
+      range.insertNode(node);
+      const caret = document.createRange();
+      if (caretNode.nodeType === Node.TEXT_NODE) {
+        if (selectCaretText) {
+          caret.setStart(caretNode, 0);
+          caret.setEnd(caretNode, caretNode.length);
+        } else {
+          caret.setStart(caretNode, caretNode.length);
+        }
+      } else {
+        caret.selectNodeContents(caretNode);
+      }
+      caret.collapse(false);
+      selection.removeAllRanges();
+      selection.addRange(caret);
+      richEditor.focus();
+    }
+
+    function insertCodeBlock() {
+      const selection = window.getSelection();
+      const selectedText = selection?.toString() || '';
+      const code = document.createElement('code');
+      const language = document.getElementById('blog-code-language').value;
+      if (language) code.className = `language-${language}`;
+      const codeText = document.createTextNode(selectedText || '\u200b');
+      code.append(codeText);
+      const pre = document.createElement('pre');
+      pre.append(code);
+      replaceEditorSelection(pre, codeText, !selectedText);
+    }
+
+    function insertInlineCode() {
+      const selection = window.getSelection();
+      const selectedText = selection?.toString() || '';
+      const code = document.createElement('code');
+      const codeText = document.createTextNode(selectedText || '\u200b');
+      code.append(codeText);
+      replaceEditorSelection(code, codeText, !selectedText);
+    }
+
+    function insertImage() {
+      const input = window.prompt('Enter an HTTPS image URL or a site path such as /products/image.jpg:');
+      if (input === null) return;
+      const src = input.trim();
+      const isSitePath = src.startsWith('/') && !src.startsWith('//');
+      let isHttpsUrl = false;
+      try {
+        isHttpsUrl = new URL(src).protocol === 'https:';
+      } catch {}
+      if (!src || (!isSitePath && !isHttpsUrl)) {
+        setBlogStatus('Use an HTTPS image URL or a site path beginning with /.', 'error');
+        return;
+      }
+
+      const alt = window.prompt('Describe the image for accessibility (alt text):');
+      if (alt === null) return;
+      const image = document.createElement('img');
+      image.src = src;
+      image.alt = alt.trim();
+      const paragraph = document.createElement('p');
+      paragraph.append(image);
+      replaceEditorSelection(paragraph, paragraph);
+    }
+
+    editorToolbar.addEventListener('mousedown', (event) => {
+      if (event.target.closest('button')) event.preventDefault();
+    });
+    editorToolbar.addEventListener('click', (event) => {
+      const button = event.target.closest('button[data-editor-command]');
+      if (!button) return;
+      const command = button.dataset.editorCommand;
+      if (command === 'code-block') {
+        insertCodeBlock();
+      } else if (command === 'inline-code') {
+        insertInlineCode();
+      } else if (command === 'image') {
+        insertImage();
+      } else if (command === 'link') {
+        const href = window.prompt('Enter the link URL (HTTPS or mailto):');
+        if (href) document.execCommand('createLink', false, href);
+      } else {
+        document.execCommand(command, false, button.dataset.editorValue || null);
+      }
+      articleContent.value = serializeRichEditor();
+      updateContentCount();
+    });
+
+    function selectDashboardTab(selectedTab) {
+      const selectedSection = selectedTab === blogsTab ? 'blogs' : 'products';
+      for (const tab of [productsTab, blogsTab]) {
+        const selected = tab === selectedTab;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+      }
+      document.querySelectorAll('[data-dashboard-panel]').forEach((panel) => {
+        panel.hidden = panel.dataset.dashboardPanel !== selectedSection;
+      });
+    }
+
+    productsTab.addEventListener('click', () => selectDashboardTab(productsTab));
+    blogsTab.addEventListener('click', () => selectDashboardTab(blogsTab));
+    productsTab.tabIndex = 0;
+    blogsTab.tabIndex = -1;
+
+    function setBlogStatus(message, kind = '') {
+      blogFormStatus.textContent = message;
+      blogFormStatus.className = `form-status ${kind}`;
+    }
+
+    function localDateString() {
+      const localDate = new Date(Date.now() - new Date().getTimezoneOffset() * 60000);
+      return localDate.toISOString().slice(0, 10);
+    }
+
+    function resetBlogEditor() {
+      blogForm.reset();
+      editingBlogSlug = '';
+      document.getElementById('blog-published-at').value = localDateString();
+      document.getElementById('blog-author').value = 'Aarav Components';
+      setArticleContent('');
+      blogFormHeading.textContent = 'Add a blog post';
+      blogSubmitButton.textContent = 'Save blog post';
+      blogCancelButton.hidden = true;
+    }
+
+    function editBlogPost(blog) {
+      editingBlogSlug = blog.slug;
+      document.getElementById('blog-title').value = blog.title;
+      document.getElementById('blog-excerpt').value = blog.excerpt;
+      setArticleContent(blog.content);
+      document.getElementById('blog-author').value = blog.author || '';
+      document.getElementById('blog-published-at').value = blog.publishedAt;
+      document.getElementById('blog-tags').value = Array.isArray(blog.tags) ? blog.tags.join(', ') : '';
+      document.getElementById('blog-cover-image').value = blog.coverImage || '';
+      document.getElementById('blog-image-alt').value = blog.imageAlt || '';
+      document.getElementById('blog-seo-title').value = blog.seoTitle || '';
+      document.getElementById('blog-seo-description').value = blog.seoDescription || '';
+      document.getElementById('blog-is-published').checked = blog.isPublished === true;
+      blogFormHeading.textContent = `Edit ${blog.title}`;
+      blogSubmitButton.textContent = 'Save changes';
+      blogCancelButton.hidden = false;
+      setBlogStatus('The post URL stays the same when you edit its title.');
+      selectDashboardTab(blogsTab);
+      blogForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    blogCancelButton.addEventListener('click', () => {
+      resetBlogEditor();
+      setBlogStatus('Edit cancelled.');
+    });
+
+    function makeBlogAction(label, action, slug, destructive = false) {
+      const button = document.createElement('button');
+      button.className = `catalog-action-button${destructive ? ' delete' : ''}`;
+      button.type = 'button';
+      button.dataset.blogAction = action;
+      button.dataset.slug = slug;
+      button.textContent = label;
+      return button;
+    }
+
+    function renderBlogPosts(data) {
+      blogPosts = data.blogs;
+      document.getElementById('blog-count').textContent = blogPosts.length;
+      document.getElementById('published-blog-count').textContent = blogPosts.filter((post) => post.isPublished).length;
+      if (!blogPosts.length) {
+        blogList.innerHTML = '<p class="empty-state">No blog posts yet. Add your first post using the form.</p>';
+        return;
+      }
+
+      blogList.replaceChildren(...blogPosts.slice().reverse().map((blog) => {
+        const row = document.createElement('div');
+        row.className = 'blog-row';
+        const info = document.createElement('div');
+        info.className = 'blog-info';
+        const title = document.createElement('strong');
+        title.textContent = blog.title;
+        const details = document.createElement('span');
+        details.textContent = `${blog.publishedAt} · ${blog.slug}`;
+        const status = document.createElement('span');
+        status.className = `blog-status${blog.isPublished ? ' published' : ''}`;
+        status.textContent = blog.isPublished ? 'Published' : 'Draft';
+        const actions = document.createElement('div');
+        actions.className = 'blog-actions';
+        actions.append(
+          makeBlogAction('Edit', 'edit', blog.slug),
+          makeBlogAction('Delete', 'delete', blog.slug, true)
+        );
+        info.append(title, details);
+        row.append(info, status, actions);
+        return row;
+      }));
+    }
+
+    async function loadBlogPosts() {
+      const response = await fetch('/api/blogs', { cache: 'no-store' });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Could not load blog posts.');
+      renderBlogPosts(data);
+    }
+
+    blogList.addEventListener('click', async (event) => {
+      const button = event.target.closest('button[data-blog-action]');
+      if (!button) return;
+      const blog = blogPosts.find((post) => post.slug === button.dataset.slug);
+      if (!blog) {
+        setBlogStatus('That post is no longer in the blog. Reload the page and try again.', 'error');
+        return;
+      }
+      if (button.dataset.blogAction === 'edit') {
+        editBlogPost(blog);
+        return;
+      }
+      if (!window.confirm(`Delete "${blog.title}"? This cannot be undone.`)) return;
+
+      button.disabled = true;
+      try {
+        const response = await fetch(`/api/blogs/${encodeURIComponent(blog.slug)}`, { method: 'DELETE' });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || 'Could not delete blog post.');
+        if (editingBlogSlug === blog.slug) resetBlogEditor();
+        await loadBlogPosts();
+        setBlogStatus(`"${result.blog.title}" was deleted. Run npm run build to refresh the blog.`, 'success');
+      } catch (error) {
+        setBlogStatus(error.message || 'Could not delete blog post. Check the dashboard terminal.', 'error');
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    blogForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const markdown = syncArticleContent();
+      if (!markdown.trim()) {
+        setBlogStatus('Add article content before saving.', 'error');
+        return;
+      }
+      if (markdown.length > 30000) {
+        setBlogStatus('Article content must be 30,000 characters or fewer.', 'error');
+        return;
+      }
+      if (!blogForm.reportValidity()) return;
+
+      const formData = new FormData(blogForm);
+      const tags = formData.get('tags').split(',').map((tag) => tag.trim()).filter(Boolean);
+      const payload = {
+        title: formData.get('title'),
+        excerpt: formData.get('excerpt'),
+        content: formData.get('content'),
+        author: formData.get('author'),
+        publishedAt: formData.get('publishedAt'),
+        tags,
+        coverImage: formData.get('coverImage'),
+        imageAlt: formData.get('imageAlt'),
+        seoTitle: formData.get('seoTitle'),
+        seoDescription: formData.get('seoDescription'),
+        isPublished: formData.has('isPublished')
+      };
+      const slug = editingBlogSlug;
+      const isEditing = Boolean(slug);
+      blogSubmitButton.disabled = true;
+      setBlogStatus(isEditing ? 'Saving blog post…' : 'Adding blog post…');
+      try {
+        const response = await fetch(isEditing ? `/api/blogs/${encodeURIComponent(slug)}` : '/api/blogs', {
+          method: isEditing ? 'PATCH' : 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || 'Could not save blog post.');
+        resetBlogEditor();
+        await loadBlogPosts();
+        setBlogStatus(`"${result.blog.title}" was ${isEditing ? 'updated' : 'added'}. Run npm run build to refresh the blog.`, 'success');
+      } catch (error) {
+        setBlogStatus(error.message || 'Could not save blog post. Check the dashboard terminal.', 'error');
+      } finally {
+        blogSubmitButton.disabled = false;
+      }
+    });
+
+    document.getElementById('blog-published-at').value = localDateString();
+    document.getElementById('blog-author').value = 'Aarav Components';
+    setArticleContent('');
+    loadBlogPosts().catch((error) => {
+      blogList.replaceChildren();
+      setBlogStatus(error.message || 'Could not load blog posts. Check the dashboard terminal.', 'error');
     });
   </script>
 </body>

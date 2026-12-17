@@ -6,9 +6,11 @@ import { join, resolve } from 'node:path';
 
 const projectRoot = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const catalogPath = join(projectRoot, 'store-products.json');
+const blogPostsPath = join(projectRoot, 'blog-posts.json');
 const productsDirectory = join(projectRoot, 'public', 'products');
 const productSamplePath = join(projectRoot, 'product-sample.json');
 const dashboardPath = fileURLToPath(new URL('./product-dashboard.html', import.meta.url));
+const markdownBrowserScriptPath = join(projectRoot, 'node_modules', 'markdown-it', 'dist', 'browser', 'markdown-it.umd.min.js');
 const maxImageBytes = 5 * 1024 * 1024;
 const maxImagesPerProduct = 8;
 const maxRequestBytes = 56 * 1024 * 1024;
@@ -47,6 +49,14 @@ async function readCatalog() {
   const parsed = JSON.parse(await readFile(catalogPath, 'utf8'));
   if (!parsed || !Array.isArray(parsed.products)) {
     throw new Error('store-products.json must contain a products array.');
+  }
+  return parsed;
+}
+
+async function readBlogPosts() {
+  const parsed = JSON.parse(await readFile(blogPostsPath, 'utf8'));
+  if (!parsed || !Array.isArray(parsed.blogs)) {
+    throw new Error('blog-posts.json must contain a blogs array.');
   }
   return parsed;
 }
@@ -314,15 +324,94 @@ function validateProduct(input) {
   };
 }
 
-async function saveCatalogAtomically(catalog) {
-  const temporaryPath = `${catalogPath}.${randomUUID()}.tmp`;
+function validateBlogPost(input) {
+  if (!input || typeof input !== 'object' || Array.isArray(input)) {
+    throw new RequestError(400, 'Blog post data is missing or invalid.');
+  }
+  if ((input.author !== undefined && typeof input.author !== 'string')
+    || (input.coverImage !== undefined && typeof input.coverImage !== 'string')
+    || (input.imageAlt !== undefined && typeof input.imageAlt !== 'string')
+    || (input.seoTitle !== undefined && typeof input.seoTitle !== 'string')
+    || (input.seoDescription !== undefined && typeof input.seoDescription !== 'string')
+    || (input.isPublished !== undefined && typeof input.isPublished !== 'boolean')) {
+    throw new RequestError(400, 'Optional blog fields must use their expected text and publication types.');
+  }
+
+  const title = typeof input.title === 'string' ? input.title.trim() : '';
+  const excerpt = typeof input.excerpt === 'string' ? input.excerpt.trim() : '';
+  const content = typeof input.content === 'string' ? input.content.trim() : '';
+  const author = typeof input.author === 'string' ? input.author.trim() : '';
+  const publishedAt = typeof input.publishedAt === 'string' ? input.publishedAt.trim() : '';
+  const coverImage = typeof input.coverImage === 'string' ? input.coverImage.trim() : '';
+  const imageAlt = typeof input.imageAlt === 'string' ? input.imageAlt.trim() : '';
+  const seoTitle = typeof input.seoTitle === 'string' ? input.seoTitle.trim() : '';
+  const seoDescription = typeof input.seoDescription === 'string' ? input.seoDescription.trim() : '';
+  const tags = Array.isArray(input.tags)
+    ? input.tags.map((tag) => typeof tag === 'string' ? tag.trim() : '')
+    : [];
+
+  if ((input.tags !== undefined && !Array.isArray(input.tags))
+    || tags.some((tag) => !tag)
+    || tags.length > 12
+    || tags.some((tag) => tag.length > 40)) {
+    throw new RequestError(400, 'Add up to 12 non-empty blog tags, each 40 characters or fewer.');
+  }
+  if (!title || title.length > 120) throw new RequestError(400, 'Blog title is required and must be 120 characters or fewer.');
+  if (!excerpt || excerpt.length > 400) throw new RequestError(400, 'Blog summary is required and must be 400 characters or fewer.');
+  if (!content || content.length > 30000) throw new RequestError(400, 'Blog content is required and must be 30,000 characters or fewer.');
+  if (author.length > 80) throw new RequestError(400, 'Author name must be 80 characters or fewer.');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(publishedAt)
+    || Number.isNaN(Date.parse(`${publishedAt}T00:00:00Z`))
+    || new Date(`${publishedAt}T00:00:00Z`).toISOString().slice(0, 10) !== publishedAt) {
+    throw new RequestError(400, 'Choose a valid publication date.');
+  }
+  if (coverImage.length > 2048) throw new RequestError(400, 'Cover image URL must be 2,048 characters or fewer.');
+  if (coverImage) {
+    let url;
+    try {
+      url = new URL(coverImage);
+    } catch {
+      throw new RequestError(400, 'Cover image must be an HTTPS URL.');
+    }
+    if (url.protocol !== 'https:' || !url.hostname || url.username || url.password) {
+      throw new RequestError(400, 'Cover image must be an HTTPS URL.');
+    }
+  }
+  if (seoTitle.length > 100) throw new RequestError(400, 'SEO title must be 100 characters or fewer.');
+  if (seoDescription.length > 300) throw new RequestError(400, 'SEO description must be 300 characters or fewer.');
+
+  const slug = createSlug(title);
+  if (!slug) throw new RequestError(400, 'Blog title must contain letters or numbers.');
+
+  return {
+    title,
+    slug,
+    excerpt,
+    content,
+    author: author || 'Aarav Components',
+    publishedAt,
+    coverImage,
+    imageAlt: imageAlt.slice(0, 160) || title,
+    tags,
+    seoTitle,
+    seoDescription,
+    isPublished: input.isPublished === true
+  };
+}
+
+async function saveJsonAtomically(filePath, value) {
+  const temporaryPath = `${filePath}.${randomUUID()}.tmp`;
   try {
-    await writeFile(temporaryPath, `${JSON.stringify(catalog, null, 2)}\n`, { flag: 'wx' });
-    await rename(temporaryPath, catalogPath);
+    await writeFile(temporaryPath, `${JSON.stringify(value, null, 2)}\n`, { flag: 'wx' });
+    await rename(temporaryPath, filePath);
   } catch (error) {
     await unlink(temporaryPath).catch(() => {});
     throw error;
   }
+}
+
+async function saveCatalogAtomically(catalog) {
+  await saveJsonAtomically(catalogPath, catalog);
 }
 
 async function addProduct(input) {
@@ -475,6 +564,59 @@ async function deleteProduct(slug) {
   return operation;
 }
 
+async function addBlogPost(input) {
+  const operation = writeQueue.then(async () => {
+    const blog = validateBlogPost(input);
+    const data = await readBlogPosts();
+    blog.slug = uniqueSlug(blog.slug, data.blogs);
+    blog.createdAt = new Date().toISOString();
+    blog.updatedAt = blog.createdAt;
+    data.blogs.push(blog);
+    await saveJsonAtomically(blogPostsPath, data);
+    return blog;
+  });
+
+  writeQueue = operation.catch(() => {});
+  return operation;
+}
+
+async function updateBlogPost(slug, input) {
+  const operation = writeQueue.then(async () => {
+    const validatedBlog = validateBlogPost(input);
+    const data = await readBlogPosts();
+    const blogIndex = data.blogs.findIndex((blog) => blog.slug === slug);
+    if (blogIndex === -1) throw new RequestError(404, 'Blog post not found.');
+
+    const previousBlog = data.blogs[blogIndex];
+    const nextBlog = {
+      ...validatedBlog,
+      slug: previousBlog.slug,
+      createdAt: previousBlog.createdAt || new Date().toISOString(),
+      updatedAt: new Date().toISOString()
+    };
+    data.blogs[blogIndex] = nextBlog;
+    await saveJsonAtomically(blogPostsPath, data);
+    return nextBlog;
+  });
+
+  writeQueue = operation.catch(() => {});
+  return operation;
+}
+
+async function deleteBlogPost(slug) {
+  const operation = writeQueue.then(async () => {
+    const data = await readBlogPosts();
+    const blogIndex = data.blogs.findIndex((blog) => blog.slug === slug);
+    if (blogIndex === -1) throw new RequestError(404, 'Blog post not found.');
+    const [blog] = data.blogs.splice(blogIndex, 1);
+    await saveJsonAtomically(blogPostsPath, data);
+    return blog;
+  });
+
+  writeQueue = operation.catch(() => {});
+  return operation;
+}
+
 async function readRequestJson(request) {
   const declaredLength = Number(request.headers['content-length'] || 0);
   if (declaredLength > maxRequestBytes) {
@@ -512,6 +654,20 @@ function getProductSlug(pathname) {
   return slug;
 }
 
+function getBlogSlug(pathname) {
+  const encodedSlug = pathname.slice('/api/blogs/'.length);
+  let slug;
+  try {
+    slug = decodeURIComponent(encodedSlug);
+  } catch {
+    throw new RequestError(400, 'Blog identifier is invalid.');
+  }
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
+    throw new RequestError(400, 'Blog identifier is invalid.');
+  }
+  return slug;
+}
+
 const server = createServer(async (request, response) => {
   if (!isAllowedHost(request)) {
     sendJson(response, 403, { error: 'Dashboard requests must come from this local dashboard.' });
@@ -533,6 +689,17 @@ const server = createServer(async (request, response) => {
       return;
     }
 
+    if (request.method === 'GET' && url.pathname === '/dashboard-assets/markdown-it.umd.min.js') {
+      const script = await readFile(markdownBrowserScriptPath);
+      response.writeHead(200, {
+        'Content-Type': 'application/javascript; charset=utf-8',
+        'Cache-Control': 'no-store',
+        'X-Content-Type-Options': 'nosniff'
+      });
+      response.end(script);
+      return;
+    }
+
     if (request.method === 'GET' && url.pathname === '/product-sample.json') {
       const sample = await readFile(productSamplePath);
       response.writeHead(200, {
@@ -548,6 +715,12 @@ const server = createServer(async (request, response) => {
     if (request.method === 'GET' && url.pathname === '/api/products') {
       const catalog = await readCatalog();
       sendJson(response, 200, catalog);
+      return;
+    }
+
+    if (request.method === 'GET' && url.pathname === '/api/blogs') {
+      const blogs = await readBlogPosts();
+      sendJson(response, 200, blogs);
       return;
     }
 
@@ -587,6 +760,35 @@ const server = createServer(async (request, response) => {
       const product = await addProduct(input);
       sendJson(response, 201, { product });
       return;
+    }
+
+    if (request.method === 'POST' && url.pathname === '/api/blogs') {
+      if (!request.headers['content-type']?.startsWith('application/json')) {
+        throw new RequestError(415, 'Send blog post data as JSON.');
+      }
+      const input = await readRequestJson(request);
+      const blog = await addBlogPost(input);
+      sendJson(response, 201, { blog });
+      return;
+    }
+
+    if (url.pathname.startsWith('/api/blogs/')) {
+      const slug = getBlogSlug(url.pathname);
+      if (request.method === 'PATCH') {
+        if (!request.headers['content-type']?.startsWith('application/json')) {
+          throw new RequestError(415, 'Send blog post data as JSON.');
+        }
+        const input = await readRequestJson(request);
+        const blog = await updateBlogPost(slug, input);
+        sendJson(response, 200, { blog });
+        return;
+      }
+
+      if (request.method === 'DELETE') {
+        const blog = await deleteBlogPost(slug);
+        sendJson(response, 200, { blog });
+        return;
+      }
     }
 
     if (url.pathname.startsWith('/api/products/')) {
