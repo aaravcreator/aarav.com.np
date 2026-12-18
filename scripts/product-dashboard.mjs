@@ -271,8 +271,8 @@ function validateProduct(input) {
   }).filter(Boolean);
   const imageAlt = typeof input.imageAlt === 'string' ? input.imageAlt.trim() : '';
   const price = Number(input.price);
-  if (!Array.isArray(input.specs) || input.specs.length > 12) {
-    throw new RequestError(400, 'Add up to 12 key/value specifications.');
+  if (!Array.isArray(input.specs) || input.specs.length > 30) {
+    throw new RequestError(400, 'Add up to 30 key/value specifications.');
   }
   if (typeof input.inStock !== 'boolean') {
     throw new RequestError(400, 'Choose whether the product is available to order.');
@@ -291,7 +291,7 @@ function validateProduct(input) {
   if (!Number.isFinite(price) || price < 0 || price > 1_000_000_000 || Math.round(price * 100) !== price * 100) {
     throw new RequestError(400, 'Enter a valid price in NPR (up to two decimal places).');
   }
-  if (!description || description.length > 600) throw new RequestError(400, 'Description is required and must be 600 characters or fewer.');
+  if (!description || description.length > 1000) throw new RequestError(400, 'Description is required and must be 1000 characters or fewer.');
   if (seoTitle.length > 100) throw new RequestError(400, 'SEO title must be 100 characters or fewer.');
   if (seoDescription.length > 300) throw new RequestError(400, 'SEO description must be 300 characters or fewer.');
   if (seoKeywords.length > 20) throw new RequestError(400, 'Add up to 20 SEO keywords.');

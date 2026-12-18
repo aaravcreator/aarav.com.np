@@ -572,7 +572,7 @@
     let catalogProducts = [];
 
     function addSpecificationRow(key = '', value = '') {
-      if (specRows.children.length >= 12) return;
+      if (specRows.children.length >= 30) return;
 
       const row = document.createElement('div');
       row.className = 'spec-row';
@@ -600,7 +600,7 @@
 
       row.append(keyInput, valueInput, removeButton);
       specRows.append(row);
-      addSpecButton.disabled = specRows.children.length >= 12;
+      addSpecButton.disabled = specRows.children.length >= 30;
     }
 
     addSpecButton.addEventListener('click', addSpecificationRow);

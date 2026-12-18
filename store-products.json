@@ -662,6 +662,324 @@
         }
       ],
       "inStock": true
+    },
+    {
+      "sku": "ARDUINO-UNO-Q-4GB-32GB",
+      "slug": "arduino-uno-q-4gb-ram-32gb-storage",
+      "name": "Arduino UNO Q 4GB RAM 32GB Storage",
+      "category": "Development Boards",
+      "price": 15000,
+      "image": "/products/arduino-uno-q-4gb-ram-32gb-storage.webp",
+      "images": [
+        "/products/arduino-uno-q-4gb-ram-32gb-storage.webp",
+        "/products/arduino-uno-q-4gb-ram-32gb-storage-2.webp",
+        "/products/arduino-uno-q-4gb-ram-32gb-storage-3.webp"
+      ],
+      "imageAlt": "Arduino UNO Q development board with 4GB RAM and 32GB eMMC storage",
+      "description": "The Arduino UNO Q is a powerful next-generation development board combining a Qualcomm Dragonwing QRB2210 quad-core processor with an STM32U585 microcontroller. With 4GB LPDDR4 RAM and 32GB eMMC storage, it brings the power of Linux computing and real-time microcontroller control into the familiar Arduino UNO form factor. Running Debian Linux alongside Arduino Core on Zephyr OS, UNO Q supports Python applications, Arduino sketches, AI models, computer vision, robotics, IoT, and advanced embedded systems development. It is an excellent platform for developers, students, researchers, and makers exploring edge AI and intelligent connected devices.",
+      "seoTitle": "Buy Arduino UNO Q 4GB 32GB at Best Price in Nepal | Aarav Components",
+      "seoDescription": "Buy Arduino UNO Q 4GB RAM 32GB eMMC in Nepal at the best price Rs. 15,000. Powerful Qualcomm Dragonwing processor, STM32U585 MCU, Debian Linux, Wi-Fi 5 and Bluetooth 5.1. Available at Aarav Components.",
+      "seoKeywords": [
+        "Arduino UNO Q Nepal",
+        "buy Arduino UNO Q in Nepal",
+        "Arduino UNO Q 4GB",
+        "Arduino UNO Q 32GB",
+        "Arduino UNO Q price in Nepal",
+        "Arduino development board Nepal",
+        "Qualcomm Dragonwing QRB2210",
+        "Arduino AI development board",
+        "Linux development board",
+        "Edge AI development board",
+        "IoT development board Nepal",
+        "Arduino robotics board"
+      ],
+      "specs": [
+        {
+          "key": "Model",
+          "value": "Arduino UNO Q"
+        },
+        {
+          "key": "RAM",
+          "value": "4GB LPDDR4"
+        },
+        {
+          "key": "Storage",
+          "value": "32GB eMMC"
+        },
+        {
+          "key": "Main Processor",
+          "value": "Qualcomm Dragonwing QRB2210"
+        },
+        {
+          "key": "Processor Architecture",
+          "value": "Quad-Core ARM Cortex-A53"
+        },
+        {
+          "key": "Processor Speed",
+          "value": "Up to 2.0 GHz"
+        },
+        {
+          "key": "GPU",
+          "value": "Adreno 702"
+        },
+        {
+          "key": "Microcontroller",
+          "value": "STMicroelectronics STM32U585"
+        },
+        {
+          "key": "MCU Architecture",
+          "value": "ARM Cortex-M33"
+        },
+        {
+          "key": "MCU Clock Speed",
+          "value": "Up to 160 MHz"
+        },
+        {
+          "key": "MCU Flash",
+          "value": "2MB"
+        },
+        {
+          "key": "MCU SRAM",
+          "value": "786KB"
+        },
+        {
+          "key": "Operating System",
+          "value": "Debian Linux"
+        },
+        {
+          "key": "Real-Time Operating System",
+          "value": "Zephyr OS with Arduino Core"
+        },
+        {
+          "key": "Wireless Connectivity",
+          "value": "Wi-Fi 5 (2.4GHz / 5GHz)"
+        },
+        {
+          "key": "Bluetooth",
+          "value": "Bluetooth 5.1"
+        },
+        {
+          "key": "USB",
+          "value": "USB Type-C with Host/Device Switching and Video Output"
+        },
+        {
+          "key": "Communication Interfaces",
+          "value": "I2C, I3C, SPI, PWM, CAN, UART, GPIO, JTAG, ADC"
+        },
+        {
+          "key": "LED Matrix",
+          "value": "8 x 13 Blue LED Matrix"
+        },
+        {
+          "key": "RGB LEDs",
+          "value": "4 User-Controllable RGB LEDs"
+        },
+        {
+          "key": "Power Supply",
+          "value": "USB-C 5V up to 3A"
+        },
+        {
+          "key": "Input Voltage (VIN)",
+          "value": "7V - 24V"
+        },
+        {
+          "key": "Dimensions",
+          "value": "68.85mm x 53.34mm"
+        },
+        {
+          "key": "Programming Support",
+          "value": "Arduino IDE, Python, Arduino App Lab"
+        },
+        {
+          "key": "Applications",
+          "value": "Edge AI, Robotics, IoT, Computer Vision, Machine Learning and Embedded Linux"
+        }
+      ],
+      "inStock": true
+    },
+    {
+      "sku": "AZIOT-16A-SMART-PLUG",
+      "slug": "aziot-16a-wifi-smart-plug-with-energy-monitoring",
+      "name": "AZIOT 16A WiFi Smart Plug with Energy Monitoring",
+      "category": "Home Automation",
+      "price": 2499,
+      "image": "/products/aziot-16a-wifi-smart-plug-with-energy-monitoring.webp",
+      "images": [
+        "/products/aziot-16a-wifi-smart-plug-with-energy-monitoring.webp",
+        "/products/aziot-16a-wifi-smart-plug-with-energy-monitoring-ebb11034.webp",
+        "/products/aziot-16a-wifi-smart-plug-with-energy-monitoring-2.webp",
+        "/products/aziot-16a-wifi-smart-plug-with-energy-monitoring-3.webp",
+        "/products/aziot-16a-wifi-smart-plug-with-energy-monitoring-4.webp"
+      ],
+      "imageAlt": "AZIOT 16A WiFi Smart Plug with energy monitoring and smart home control",
+      "description": "Make your home smarter with the AZIOT 16A WiFi Smart Plug. Control connected appliances remotely using your smartphone, monitor real-time electricity consumption, and automate devices with timers and schedules. Featuring WiFi and Bluetooth connectivity, it supports Amazon Alexa and Google Home for voice control. Ideal for compatible high-power appliances such as heaters, geysers, air conditioners, and other household devices.",
+      "seoTitle": "Buy AZIOT 16A WiFi Smart Plug at Best Price in Nepal | Aarav Components",
+      "seoDescription": "Buy AZIOT 16A WiFi Smart Plug in Nepal at the best price. Features real-time energy monitoring, remote control, scheduling, Alexa and Google Home compatibility. Shop at Aarav Components.",
+      "seoKeywords": [
+        "AZIOT smart plug Nepal",
+        "16A smart plug Nepal",
+        "buy smart plug in Nepal",
+        "WiFi smart plug Nepal",
+        "smart plug with energy monitoring",
+        "Alexa compatible smart plug",
+        "Google Home smart plug",
+        "home automation Nepal",
+        "smart home gadgets Nepal",
+        "energy monitoring plug",
+        "IoT home automation"
+      ],
+      "specs": [
+        {
+          "key": "Brand",
+          "value": "AZIOT"
+        },
+        {
+          "key": "Product Type",
+          "value": "WiFi Smart Plug"
+        },
+        {
+          "key": "Rated Current",
+          "value": "16A"
+        },
+        {
+          "key": "Connectivity",
+          "value": "WiFi + Bluetooth"
+        },
+        {
+          "key": "WiFi Frequency",
+          "value": "2.4GHz"
+        },
+        {
+          "key": "Energy Monitoring",
+          "value": "Real-Time Power Consumption Monitoring"
+        },
+        {
+          "key": "Mobile Application",
+          "value": "Smart Life App"
+        },
+        {
+          "key": "Voice Control",
+          "value": "Amazon Alexa and Google Home"
+        },
+        {
+          "key": "Remote Control",
+          "value": "Yes"
+        },
+        {
+          "key": "Scheduling",
+          "value": "Yes"
+        },
+        {
+          "key": "Timer Function",
+          "value": "Yes"
+        },
+        {
+          "key": "Safety Features",
+          "value": "Surge Protection and Overload Protection"
+        },
+        {
+          "key": "Compatible Appliances",
+          "value": "Geysers, Heaters, Air Conditioners and Other Compatible Appliances"
+        },
+        {
+          "key": "Country of Origin",
+          "value": "India"
+        }
+      ],
+      "inStock": true
+    },
+    {
+      "sku": "B4-PICO-ULTRA",
+      "slug": "b4-pico-ultra-dfu-pwn-engineering-tool",
+      "name": "B4 PICO Ultra DFU/PWN Engineering Tool",
+      "category": "Mobile Repair Tools",
+      "price": 2850,
+      "image": "/products/b4-pico-ultra-dfu-pwn-engineering-tool.webp",
+      "images": [
+        "/products/b4-pico-ultra-dfu-pwn-engineering-tool.webp"
+      ],
+      "imageAlt": "B4 PICO Ultra RP2350A DFU PWN engineering tool for iPhone repair",
+      "description": "The B4 PICO Ultra is a professional DFU/PWN engineering tool designed for iPhone and iPad repair technicians. Powered by the RP2350A microcontroller, it supports one-click DFU, DWN and Purple Mode operations on compatible Apple A12/A13 devices. Featuring built-in DCSD functionality, USB Type-C connectivity and a single-connection workflow, it simplifies device servicing without repeated cable swapping. Ideal for mobile repair shops, diagnostics and professional iOS servicing.",
+      "seoTitle": "Buy B4 PICO Ultra at Best Price in Nepal | Aarav Components",
+      "seoDescription": "Buy B4 PICO Ultra DFU/PWN Engineering Tool in Nepal at the best price. Features RP2350A, automatic DFU, PWN, Purple Mode and built-in DCSD for compatible iPhone repair. Order from Aarav Components.",
+      "seoKeywords": [
+        "B4 PICO Ultra Nepal",
+        "buy B4 PICO Ultra in Nepal",
+        "B4 PICO Ultra price in Nepal",
+        "iPhone DFU tool Nepal",
+        "iPhone PWN tool",
+        "RP2350A DFU tool",
+        "iPhone repair tools Nepal",
+        "iPhone engineering tool",
+        "DCSD tool",
+        "mobile repairing tools Nepal",
+        "iPhone XR repair tool",
+        "iPhone 11 repair tool",
+        "Purple Mode tool"
+      ],
+      "specs": [
+        {
+          "key": "Model",
+          "value": "B4 PICO Ultra"
+        },
+        {
+          "key": "Controller",
+          "value": "RP2350A"
+        },
+        {
+          "key": "Product Type",
+          "value": "DFU/PWN Engineering Tool"
+        },
+        {
+          "key": "DFU Mode",
+          "value": "One-Click Automatic Entry"
+        },
+        {
+          "key": "PWN Mode",
+          "value": "Supported Workflow"
+        },
+        {
+          "key": "Additional Modes",
+          "value": "DWN and Purple Mode"
+        },
+        {
+          "key": "DCSD",
+          "value": "Built-in DCSD Interface"
+        },
+        {
+          "key": "Connectivity",
+          "value": "USB Type-C"
+        },
+        {
+          "key": "Device Connector",
+          "value": "Integrated Lightning Connector"
+        },
+        {
+          "key": "Controls",
+          "value": "START and RESET Buttons"
+        },
+        {
+          "key": "Status Indicators",
+          "value": "DFU, OK and NG LEDs"
+        },
+        {
+          "key": "Compatible Chipsets",
+          "value": "Apple A12 and A13"
+        },
+        {
+          "key": "Compatible Devices",
+          "value": "iPhone XR, XS, XS Max, 11, 11 Pro, 11 Pro Max, SE 2nd Gen and Supported iPads"
+        },
+        {
+          "key": "Applications",
+          "value": "iPhone Repair, DFU Recovery, Diagnostics and Professional iOS Servicing"
+        },
+        {
+          "key": "Target Users",
+          "value": "Mobile Repair Technicians and iPhone Service Centers"
+        }
+      ],
+      "inStock": true
     }
   ]
 }
