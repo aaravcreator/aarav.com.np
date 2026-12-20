@@ -61,8 +61,14 @@ const productSchema = !catalog.isSample
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content={seoDescription}>
-  <meta name="theme-color" content="#101311">
+  <meta name="theme-color" content="#050D1A">
   <meta name="robots" content="index, follow">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
   <link rel="canonical" href={canonicalUrl}>
   <meta property="og:type" content="product">
   {seoKeywords.length > 0 && <meta name="keywords" content={seoKeywords.join(', ')}>}
@@ -151,12 +157,11 @@ const productSchema = !catalog.isSample
 
         <div class="detail-price-row">
           <span class="detail-price">{price}</span>
-          <span class="detail-price-note">Price shown in Nepalese rupees</span>
         </div>
 
         <div class="detail-stock">
           <span class:list={['mini-dot', { 'stock-dot-unavailable': !product.inStock }]}></span>
-          {product.inStock ? 'Available to order' : 'Currently unavailable'}
+          {product.inStock ? 'In stock' : 'Currently unavailable'}
         </div>
 
         {product.inStock ? (
