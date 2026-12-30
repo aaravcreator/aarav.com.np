@@ -878,6 +878,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .blog-article-content :not(pre) > code { padding: 3px 7px; border: 1px solid #58aaff2e; border-radius: 6px; background: #58aaff12; color: #a9d2ff; font: .9em ui-monospace, SFMono-Regular, Menlo, monospace; }
 .blog-article-content table { width: 100%; margin: 24px 0; border-collapse: collapse; color: #c1ccda; }
 .blog-article-content th, .blog-article-content td { padding: 11px 13px; border: 1px solid #6784a544; text-align: left; }
+.blog-article-content table .blog-content-image { width: auto; height: 200px; max-width: 100%; margin: 0 auto; object-fit: contain; }
 .blog-article-content th { color: #edf4fc; background: #14243a; }
 .blog-article-tags { max-width: 760px; margin: 35px auto 0; }
 .blog-back-link { display: inline-flex; gap: 9px; margin-top: 45px; }

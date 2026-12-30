@@ -980,6 +980,165 @@
         }
       ],
       "inStock": true
+    },
+    {
+      "sku": "TFT-13-ST7789-240240",
+      "slug": "1-3-inch-tft-ips-display-240x240-st7789-spi-module",
+      "name": "1.3 Inch TFT IPS Display 240x240 ST7789 SPI Module",
+      "category": "Displays",
+      "price": 1199,
+      "image": "/products/1-3-inch-tft-ips-display-240x240-st7789-spi-module.webp",
+      "images": [
+        "/products/1-3-inch-tft-ips-display-240x240-st7789-spi-module.webp",
+        "/products/1-3-inch-tft-ips-display-240x240-st7789-spi-module-2.webp"
+      ],
+      "imageAlt": "1.3 inch 240x240 ST7789 TFT IPS color display module with SPI interface",
+      "description": "The 1.3-inch TFT IPS Display is a compact full-color display module featuring 240x240 pixel resolution and an ST7789 driver. Using an SPI interface, it requires only a few GPIO pins, making it ideal for Arduino, ESP32, ESP32-C3, ESP8266, and Raspberry Pi Pico projects. Its vibrant color output and clear viewing angles make it suitable for smartwatches, desktop robots, IoT dashboards, sensor monitoring, and DIY electronics projects.",
+      "seoTitle": "Buy 1.3 Inch TFT Display ST7789 at Best Price in Nepal | Aarav Components",
+      "seoDescription": "Buy 1.3 inch TFT IPS Display 240x240 ST7789 SPI module in Nepal at the best price. Perfect for ESP32, Arduino, Raspberry Pi Pico, robotics, IoT and DIY electronics projects. Order from Aarav Components.",
+      "seoKeywords": [
+        "1.3 inch TFT display Nepal",
+        "ST7789 display Nepal",
+        "240x240 TFT display",
+        "buy TFT display in Nepal",
+        "SPI display module Nepal",
+        "1.3 inch IPS LCD",
+        "ESP32 TFT display",
+        "ESP32-C3 display",
+        "Arduino TFT display",
+        "Raspberry Pi Pico display",
+        "TFT LCD module Nepal",
+        "robotics display module",
+        "electronics components Nepal"
+      ],
+      "specs": [
+        {
+          "key": "Display Size",
+          "value": "1.3 Inch"
+        },
+        {
+          "key": "Display Type",
+          "value": "IPS TFT LCD"
+        },
+        {
+          "key": "Resolution",
+          "value": "240 x 240 Pixels"
+        },
+        {
+          "key": "Driver IC",
+          "value": "ST7789"
+        },
+        {
+          "key": "Interface",
+          "value": "SPI (4-Wire)"
+        },
+        {
+          "key": "Display Colors",
+          "value": "65K RGB Colors"
+        },
+        {
+          "key": "Operating Voltage",
+          "value": "3.3V"
+        },
+        {
+          "key": "Viewing Angle",
+          "value": "Wide Viewing Angle"
+        },
+        {
+          "key": "Active Display Area",
+          "value": "23.4 x 23.4 mm"
+        },
+        {
+          "key": "Backlight",
+          "value": "LED"
+        },
+        {
+          "key": "Compatibility",
+          "value": "ESP32, ESP32-C3, ESP32-S3, Arduino, Raspberry Pi Pico"
+        },
+        {
+          "key": "Applications",
+          "value": "Desktop Robots, Smartwatches, IoT Dashboards, Embedded Systems and DIY Electronics"
+        }
+      ],
+      "inStock": true
+    },
+    {
+      "sku": "TFT-154-ST7789-240240",
+      "slug": "1-54-inch-tft-ips-display-240x240-st7789-spi-module",
+      "name": "1.54 Inch TFT IPS Display 240x240 ST7789 SPI Module",
+      "category": "Displays",
+      "price": 1599,
+      "image": "/products/1-54-inch-tft-ips-display-240x240-st7789-spi-module.webp",
+      "images": [
+        "/products/1-54-inch-tft-ips-display-240x240-st7789-spi-module.webp"
+      ],
+      "imageAlt": "1.54 inch 240x240 ST7789 TFT IPS color display module with SPI interface",
+      "description": "The 1.54-inch TFT IPS Display is a compact full-color display module featuring 240x240 pixel resolution and an ST7789 driver. Its SPI interface allows easy integration with ESP32, ESP32-C3, ESP32-S3, Arduino, and Raspberry Pi Pico. With vibrant colors and wide viewing angles, it is ideal for desktop robots, smartwatches, IoT dashboards, portable devices, sensor monitoring, and DIY electronics projects.",
+      "seoTitle": "Buy 1.54 Inch TFT Display at Best Price in Nepal | Aarav Components",
+      "seoDescription": "Buy 1.54 inch TFT IPS Display 240x240 ST7789 SPI module at the best price in Nepal. Ideal for ESP32, Arduino, Raspberry Pi Pico, robotics, IoT and DIY electronics projects. Shop at Aarav Components.",
+      "seoKeywords": [
+        "1.54 inch TFT display Nepal",
+        "ST7789 display Nepal",
+        "240x240 TFT display",
+        "buy TFT display in Nepal",
+        "1.54 inch IPS display",
+        "SPI display module Nepal",
+        "ESP32 TFT display",
+        "ESP32-C3 display",
+        "Arduino TFT display",
+        "Raspberry Pi Pico display",
+        "TFT LCD module Nepal",
+        "robotics display module",
+        "electronics components Nepal"
+      ],
+      "specs": [
+        {
+          "key": "Display Size",
+          "value": "1.54 Inch"
+        },
+        {
+          "key": "Display Type",
+          "value": "IPS TFT LCD"
+        },
+        {
+          "key": "Resolution",
+          "value": "240 x 240 Pixels"
+        },
+        {
+          "key": "Driver IC",
+          "value": "ST7789"
+        },
+        {
+          "key": "Interface",
+          "value": "SPI"
+        },
+        {
+          "key": "Display Colors",
+          "value": "65K RGB Colors"
+        },
+        {
+          "key": "Operating Voltage",
+          "value": "3.3V (Module Dependent)"
+        },
+        {
+          "key": "Viewing Angle",
+          "value": "Wide Viewing Angle"
+        },
+        {
+          "key": "Backlight",
+          "value": "LED"
+        },
+        {
+          "key": "Compatibility",
+          "value": "ESP32, ESP32-C3, ESP32-S3, Arduino and Raspberry Pi Pico"
+        },
+        {
+          "key": "Applications",
+          "value": "Desktop Robots, Smartwatches, IoT Dashboards, Portable Devices and DIY Electronics"
+        }
+      ],
+      "inStock": true
     }
   ]
 }

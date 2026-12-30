@@ -11,6 +11,46 @@ markdownRenderer.renderer.rules.image = (tokens, index, options, env, self) => {
   tokens[index].attrJoin('class', 'blog-content-image');
   return defaultImageRenderer(tokens, index, options, env, self);
 };
+const convertTabularBlocks = (content) => {
+  const blocks = content.split(/(\n[ \t]*\n+)/);
+  const converted = [];
+
+  for (let index = 0; index < blocks.length;) {
+    const header = blocks[index].split(/\r?\n/);
+    if (
+      header.length < 2 ||
+      header.some((line) => line.includes('|') || /^\s*(?:#{1,6}\s|[-*+]\s|\d+[.)]\s|>|```)/.test(line))
+    ) {
+      converted.push(blocks[index++]);
+      continue;
+    }
+
+    const rows = [header];
+    let lastRowIndex = index;
+    for (let rowIndex = index + 2; rowIndex < blocks.length; rowIndex += 2) {
+      if (!/^\n[ \t]*\n+$/.test(blocks[rowIndex - 1])) break;
+      const row = blocks[rowIndex].split(/\r?\n/);
+      if (row.length !== header.length || row.some((line) => line.includes('|'))) break;
+      rows.push(row);
+      lastRowIndex = rowIndex;
+    }
+
+    if (rows.length < 3) {
+      converted.push(blocks[index++]);
+      continue;
+    }
+
+    const formatRow = (cells) => `| ${cells.map((cell) => cell.trim()).join(' | ')} |`;
+    converted.push([
+      formatRow(rows[0]),
+      formatRow(rows[0].map(() => '---')),
+      ...rows.slice(1).map(formatRow)
+    ].join('\n'));
+    index = lastRowIndex + 1;
+  }
+
+  return converted.join('');
+};
 const formatDate = (date) => new Date(`${date}T00:00:00Z`).toLocaleDateString('en-NP', {
   day: 'numeric',
   month: 'long',
@@ -28,7 +68,7 @@ const { blog } = Astro.props;
 const canonicalUrl = `${siteUrl}/blog/${blog.slug}.html`;
 const pageTitle = blog.seoTitle || `${blog.title} | Aarav Components`;
 const pageDescription = blog.seoDescription || blog.excerpt;
-const renderedContent = markdownRenderer.render(blog.content);
+const renderedContent = markdownRenderer.render(convertTabularBlocks(blog.content));
 const blogSchema = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
